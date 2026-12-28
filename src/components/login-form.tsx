@@ -55,7 +55,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
             value={name}
             onChange={(event) => setName(event.target.value)}
             className="mt-1 w-full rounded-xl border border-line px-3 py-2"
-            placeholder="Estudio Vara"
+            placeholder="Nombre del estudio"
           />
         </label>
         <label className="block text-sm">
