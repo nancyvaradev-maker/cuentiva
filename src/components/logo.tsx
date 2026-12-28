@@ -9,8 +9,8 @@ export function Logo() {
       <Image
         src="/logo.png"
         alt={product.name}
-        width={990}
-        height={258}
+        width={2172}
+        height={724}
         className="h-9 w-auto"
         preload
       />
