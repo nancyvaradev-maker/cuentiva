@@ -29,7 +29,7 @@ export function HeaderAuth() {
 
   return (
     <Link href="/estudio" className="text-sm font-medium text-violet-deep hover:text-ink">
-      Estudio
+      Estudio virtual
     </Link>
   );
 }

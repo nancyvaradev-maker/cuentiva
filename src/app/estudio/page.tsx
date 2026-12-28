@@ -11,7 +11,7 @@ import { getUsage, hasPortal, listClients, listUploads, remainingCredits, TRIAL_
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Estudio",
+  title: "Estudio virtual",
 };
 
 export default async function EstudioPage() {
@@ -30,7 +30,7 @@ export default async function EstudioPage() {
     <div className="mx-auto max-w-5xl px-5 py-12">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">Estudio</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">Estudio virtual</p>
           <h1 className="mt-3 text-4xl font-semibold tracking-tight">{studio.name}</h1>
           <p className="mt-2 text-ink/70">
             {studio.email} · plan {planName(studio.plan)}

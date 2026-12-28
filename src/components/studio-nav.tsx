@@ -21,7 +21,7 @@ export function StudioNav({ studioName }: { studioName: string }) {
       <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p className="text-sm font-medium text-ink">{studioName}</p>
-          <nav className="flex flex-wrap gap-2" aria-label="Estudio">
+          <nav className="flex flex-wrap gap-2" aria-label="Estudio virtual">
             {LINKS.map((item) => (
               <NavLink key={item.href} href={item.href} label={item.label} current={isCurrent(pathname, item.href)} />
             ))}
