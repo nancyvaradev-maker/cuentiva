@@ -21,7 +21,7 @@ type UploadRow = {
 };
 
 type ClientOption = { id: string; name: string };
-type Filter = "todos" | "diferencias" | "incompleta";
+type Filter = "exitosos" | "diferencias" | "incompleta" | "todos";
 
 export function InboxPanel({ portalEnabled }: { portalEnabled: boolean }) {
   const [uploads, setUploads] = useState<UploadRow[]>([]);
@@ -99,6 +99,7 @@ export function InboxPanel({ portalEnabled }: { portalEnabled: boolean }) {
   }
 
   const visible = useMemo(() => {
+    if (filter === "exitosos") return uploads.filter((upload) => upload.controls.status === "correctos");
     if (filter === "diferencias") return uploads.filter((upload) => upload.controls.status === "diferencias");
     if (filter === "incompleta") {
       return uploads.filter((upload) => needsControlAttention(upload.controls.status) && upload.controls.status !== "diferencias");
@@ -178,9 +179,10 @@ export function InboxPanel({ portalEnabled }: { portalEnabled: boolean }) {
 
       <div className="flex flex-wrap gap-2">
         {[
-          ["todos", "Todos"],
+          ["exitosos", "Exitosos"],
           ["diferencias", "Con diferencias"],
           ["incompleta", "Verificación incompleta"],
+          ["todos", "Todos"],
         ].map(([value, label]) => (
           <button
             key={value}
@@ -206,6 +208,16 @@ export function InboxPanel({ portalEnabled }: { portalEnabled: boolean }) {
                   : ""
               }.`}
       </p>
+
+      {!loading && uploads.length > 0 && visible.length === 0 ? (
+        <p className="text-sm text-ink/65">
+          {filter === "exitosos"
+            ? "No hay archivos con controles correctos."
+            : filter === "diferencias"
+              ? "No hay archivos con diferencias."
+              : "No hay archivos con verificación incompleta."}
+        </p>
+      ) : null}
 
       <ul className="space-y-3">
         {visible.map((upload) => (

@@ -19,6 +19,9 @@ export function ClientsPanel({ portalEnabled }: { portalEnabled: boolean }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<string | null>(null);
+  const [origin, setOrigin] = useState("");
 
   async function load() {
     const response = await fetch("/api/clients");
@@ -31,6 +34,7 @@ export function ClientsPanel({ portalEnabled }: { portalEnabled: boolean }) {
   }
 
   useEffect(() => {
+    setOrigin(window.location.origin);
     void fetch("/api/clients")
       .then(async (response) => {
         const data = (await response.json()) as { clients?: ClientRow[]; error?: string };
@@ -62,8 +66,22 @@ export function ClientsPanel({ portalEnabled }: { portalEnabled: boolean }) {
     await load();
   }
 
+  async function remove(client: ClientRow) {
+    setError(null);
+    setDeleting(client.id);
+    const response = await fetch(`/api/clients/${client.id}`, { method: "DELETE" });
+    const data = (await response.json()) as { error?: string };
+    setDeleting(null);
+    if (!response.ok) {
+      setError(data.error ?? "No pude eliminar el cliente.");
+      return;
+    }
+    setPendingDelete(null);
+    await load();
+  }
+
   function linkFor(id: string) {
-    return `${window.location.origin}/c/${id}`;
+    return `${origin}/c/${id}`;
   }
 
   if (!portalEnabled) {
@@ -132,7 +150,6 @@ export function ClientsPanel({ portalEnabled }: { portalEnabled: boolean }) {
                   {client.uploads === 1 ? "1 archivo" : `${client.uploads} archivos`}
                   {client.lastUploadAt ? ` · último ${new Date(client.lastUploadAt).toLocaleString("es-AR")}` : ""}
                 </p>
-                <p className="mt-2 font-mono text-xs text-ink/40">{client.id}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 <button
@@ -151,8 +168,47 @@ export function ClientsPanel({ portalEnabled }: { portalEnabled: boolean }) {
                 >
                   Abrir portal
                 </a>
+                {pendingDelete === client.id ? null : (
+                  <button
+                    type="button"
+                    className="rounded-full border border-line px-3 py-1.5 text-sm text-warn hover:border-warn"
+                    onClick={() => setPendingDelete(client.id)}
+                  >
+                    Eliminar cliente
+                  </button>
+                )}
               </div>
             </div>
+            <p className="mt-3 text-sm text-ink/70">
+              Este enlace es el portal de {client.name}. Lo abre, elige cuenta o tarjeta y sube el PDF. No
+              necesita usuario ni contraseña.
+            </p>
+            <p className="mt-2 break-all font-mono text-xs text-ink/50">{linkFor(client.id)}</p>
+            {pendingDelete === client.id ? (
+              <div className="mt-4 rounded-2xl bg-paper px-4 py-3">
+                <p className="text-sm text-ink/80">
+                  ¿Eliminar a {client.name}? El enlace deja de funcionar. Los archivos que ya llegaron quedan
+                  en la bandeja.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={deleting === client.id}
+                    className="rounded-full bg-warn px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60"
+                    onClick={() => void remove(client)}
+                  >
+                    {deleting === client.id ? "Eliminando…" : "Sí, eliminar"}
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded-full border border-line px-3 py-1.5 text-sm"
+                    onClick={() => setPendingDelete(null)}
+                  >
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+            ) : null}
             <p className="sr-only" aria-live="polite">
               {copied === client.id ? `Enlace de ${client.name} copiado.` : ""}
             </p>

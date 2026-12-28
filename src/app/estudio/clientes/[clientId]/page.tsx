@@ -28,7 +28,6 @@ export default async function ClientePage({ params }: { params: Promise<{ client
         {client.email ? ` · ${client.email}` : " · Sin correo"}
       </p>
       <ClientLinkActions clientId={client.id} clientName={client.name} />
-      <p className="mt-3 font-mono text-xs text-ink/40">{client.id}</p>
       <div className="mt-10">
         <h2 className="text-xl font-semibold">Archivos recibidos</h2>
         <div className="mt-4">

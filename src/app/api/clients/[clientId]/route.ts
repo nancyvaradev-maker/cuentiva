@@ -1,6 +1,6 @@
 import { summarizeUpload } from "@/lib/controls";
 import { getSessionStudio } from "@/lib/session";
-import { getClientForStudio, listUploads } from "@/lib/store";
+import { deleteClient, getClientForStudio, hasPortal, listUploads } from "@/lib/store";
 
 export async function GET(_request: Request, context: { params: Promise<{ clientId: string }> }) {
   const studio = await getSessionStudio();
@@ -27,4 +27,17 @@ export async function GET(_request: Request, context: { params: Promise<{ client
   });
 
   return Response.json({ client, uploads });
+}
+
+export async function DELETE(_request: Request, context: { params: Promise<{ clientId: string }> }) {
+  const studio = await getSessionStudio();
+  if (!studio) return Response.json({ error: "Tenés que entrar al estudio." }, { status: 401 });
+  if (!hasPortal(studio.plan)) {
+    return Response.json({ error: "El portal de clientes se habilita con los planes para estudios." }, { status: 403 });
+  }
+
+  const { clientId } = await context.params;
+  const deleted = await deleteClient(studio.id, clientId);
+  if (!deleted) return Response.json({ error: "No encontré ese cliente." }, { status: 404 });
+  return Response.json({ ok: true });
 }

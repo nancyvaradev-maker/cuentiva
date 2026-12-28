@@ -297,6 +297,11 @@ export async function getClientForStudio(studioId: string, clientId: string): Pr
   return client;
 }
 
+export async function deleteClient(studioId: string, clientId: string): Promise<boolean> {
+  const result = await query("DELETE FROM clients WHERE id = $1 AND studio_id = $2", [clientId, studioId]);
+  return (result.rowCount ?? 0) > 0;
+}
+
 export async function listUploads(studioId: string, clientId?: string): Promise<ClientUpload[]> {
   const result = clientId
     ? await query<UploadRow>(
