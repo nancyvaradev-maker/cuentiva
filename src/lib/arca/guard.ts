@@ -1,0 +1,15 @@
+import { getSessionStudio } from "@/lib/session";
+import { hasCowork, type Studio } from "@/lib/store";
+
+export async function requireCoworkStudio(): Promise<Studio | Response> {
+  const studio = await getSessionStudio();
+  if (!studio) return Response.json({ error: "Tenés que entrar al estudio." }, { status: 401 });
+  if (!hasCowork(studio.plan)) {
+    return Response.json({ error: "Facturación y VEPs están en desarrollo." }, { status: 403 });
+  }
+  return studio;
+}
+
+export function isStudio(value: Studio | Response): value is Studio {
+  return !(value instanceof Response);
+}
