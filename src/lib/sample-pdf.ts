@@ -17,7 +17,7 @@ export async function buildSampleStatementPdf(): Promise<Uint8Array> {
   };
 
   write("BANCO GALICIA", 16, true);
-  write("Resumen de cuenta corriente - datos de ejemplo");
+  write("Resumen de cuenta corriente");
   write("Periodo 01/10/2026 al 31/10/2026");
   write(`Saldo anterior ${formatAmount(demoOpening)}`);
   y -= 8;
@@ -33,7 +33,7 @@ export async function buildSampleStatementPdf(): Promise<Uint8Array> {
   }
 
   y -= 10;
-  write("Documento de ejemplo generado por Cuentiva. No corresponde a una cuenta real.", 9);
+  write("Documento generado por Cuentiva. No corresponde a una cuenta real.", 9);
   return pdf.save();
 }
 
@@ -53,7 +53,7 @@ export async function buildSampleCardPdf(): Promise<Uint8Array> {
   write("BBVA", 16, true);
   write("Tarjetas de Credito");
   write("Resumen con vencimiento");
-  write("Visa Platinum - datos de ejemplo");
+  write("Visa Platinum");
   write(`Saldo anterior ${demoCardOpening.toFixed(2).replace(".", ",")}`);
   write(`Pago minimo 25.000,00`);
   y -= 8;
@@ -65,7 +65,7 @@ export async function buildSampleCardPdf(): Promise<Uint8Array> {
 
   y -= 8;
   write(`Saldo actual ${demoCardClosing.toFixed(2).replace(".", ",")}`);
-  write("Documento de ejemplo generado por Cuentiva. No corresponde a una tarjeta real.", 9);
+  write("Documento generado por Cuentiva. No corresponde a una tarjeta real.", 9);
   return pdf.save();
 }
 

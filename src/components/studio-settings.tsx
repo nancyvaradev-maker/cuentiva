@@ -133,8 +133,8 @@ export function StudioSettings() {
         </p>
         <p className="mt-2 text-sm text-ink/70">
           {data.credits === null
-            ? "En esta beta, los planes para estudios no tienen tope de conversiones."
-            : `Quedan ${data.credits} de ${data.trialLimit} conversiones de prueba.`}
+            ? "Los planes para estudios no tienen tope de conversiones."
+            : `Quedan ${data.credits} de ${data.trialLimit} conversiones del plan Conversor.`}
         </p>
       </section>
       {saved ? <p className="text-sm text-ok">{saved}</p> : null}

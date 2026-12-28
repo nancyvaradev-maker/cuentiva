@@ -20,7 +20,7 @@ const LANES: {
     detail: "Cuenta corriente o caja de ahorro, con saldo por movimiento.",
     action: "Subir extractos",
     sampleHref: "/api/sample?kind=ok",
-    sampleLabel: "Ejemplo de extracto",
+    sampleLabel: "Extracto Galicia",
   },
   {
     kind: "tarjeta",
@@ -28,7 +28,7 @@ const LANES: {
     detail: "Visa, Mastercard o similar, con consumos, pagos y cierre.",
     action: "Subir resúmenes de tarjeta",
     sampleHref: "/api/sample?kind=tarjeta",
-    sampleLabel: "Ejemplo de tarjeta",
+    sampleLabel: "Resumen Visa",
   },
 ];
 
@@ -136,7 +136,7 @@ export function Converter() {
         href="/api/sample?kind=excel"
         className="inline-flex rounded-full border border-line bg-white px-4 py-2 text-sm hover:border-violet"
       >
-        Descargar Excel de ejemplo
+        Descargar Excel
       </a>
 
       {busyKind ? (

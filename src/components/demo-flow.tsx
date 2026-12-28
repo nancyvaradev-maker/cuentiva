@@ -34,7 +34,7 @@ export function DemoFlow() {
 
       {step === "pdf" ? (
         <div className="mt-5 rounded-2xl border border-dashed border-violet/40 bg-paper p-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-violet-deep">Banco Galicia · ejemplo</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-violet-deep">Banco Galicia</p>
           <p className="mt-2 text-lg font-medium">Resumen de cuenta · octubre 2026</p>
           <p className="mt-1 text-sm text-ink/65">Saldo anterior {formatAmount(demoOpening)}</p>
           <ul className="mt-4 space-y-2 font-mono text-xs text-ink/80">
@@ -62,9 +62,9 @@ export function DemoFlow() {
 
       {step === "excel" ? (
         <div className="mt-5 rounded-2xl border border-line bg-paper p-5">
-          <p className="text-sm font-medium">cuentiva-ejemplo.xlsx</p>
+          <p className="text-sm font-medium">extracto.xlsx</p>
           <p className="mt-1 text-sm text-ink/65">
-            Ejemplo de cuenta con importes numéricos y la columna Control. Sirve para revisar el resultado
+            Planilla de cuenta con importes numéricos y la columna Control. Sirve para revisar el resultado
             antes de seguir trabajando.
           </p>
           <div className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -79,7 +79,7 @@ export function DemoFlow() {
             href="/api/sample?kind=excel"
             className="mt-4 inline-flex rounded-full bg-violet-deep px-4 py-2 text-sm font-medium text-white hover:bg-ink"
           >
-            Descargar Excel de ejemplo
+            Descargar Excel
           </a>
         </div>
       ) : null}

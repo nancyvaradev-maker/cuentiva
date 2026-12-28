@@ -5,7 +5,7 @@ export async function requireCoworkStudio(): Promise<Studio | Response> {
   const studio = await getSessionStudio();
   if (!studio) return Response.json({ error: "Tenés que entrar al estudio." }, { status: 401 });
   if (!hasCowork(studio.plan)) {
-    return Response.json({ error: "Facturación y VEPs están en desarrollo." }, { status: 403 });
+    return Response.json({ error: "Facturación y VEPs no están habilitados en este plan." }, { status: 403 });
   }
   return studio;
 }

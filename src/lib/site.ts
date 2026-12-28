@@ -7,9 +7,6 @@ export const product = {
   emailConfirmed: false,
 };
 
-export const betaNotice =
-  "Probá el portal gratis durante la beta. Creá clientes, compartí sus enlaces y recibí los resultados en la bandeja. Durante esta etapa no se realizan cobros.";
-
 export const nav = [
   { href: "/", label: "Inicio" },
   { href: "/como-funciona", label: "Cómo funciona" },
@@ -66,11 +63,11 @@ export const faqs = [
   },
   {
     q: "¿Se guarda una copia de los extractos?",
-    a: "El conversor libre procesa el PDF y lo descarta. En el portal, Cuentiva guarda el resultado convertido para que el estudio lo vea en la bandeja. El PDF original no se conserva. En esta beta no hay un plazo automático de borrado: el resultado queda en la cuenta del estudio.",
+    a: "El conversor libre procesa el PDF y lo descarta. En el portal, Cuentiva guarda el resultado convertido para que el estudio lo vea en la bandeja. El PDF original no se conserva. El resultado queda en la cuenta del estudio.",
   },
   {
     q: "¿Cómo funcionan los planes para estudios?",
-    a: "El conversor público no pide cuenta y no tiene un tope mensual. Si entrás al estudio en prueba, esa cuenta tiene 5 conversiones exitosas por mes. El portal de clientes se prueba gratis durante la beta: creás el cliente, compartís su enlace personal y recibís el resultado en la bandeja. En esta etapa no se realizan cobros.",
+    a: "El conversor público no pide cuenta y no tiene un tope mensual. Si entrás al estudio con el plan Conversor, esa cuenta tiene 5 conversiones exitosas por mes. Con Freelance o Estudio creás el cliente, compartís su enlace personal y recibís el resultado en la bandeja.",
   },
   {
     q: "¿Por qué puede fallar un procesamiento?",
@@ -78,7 +75,7 @@ export const faqs = [
   },
   {
     q: "¿Qué pasa si la conversión falla?",
-    a: "Cuentiva muestra el motivo y no arma el Excel. Una conversión fallida no consume el cupo de prueba. En el portal, el intento queda registrado en la bandeja para que el estudio lo vea.",
+    a: "Cuentiva muestra el motivo y no arma el Excel. Una conversión fallida no consume el cupo del plan Conversor. En el portal, el intento queda registrado en la bandeja para que el estudio lo vea.",
   },
   {
     q: "¿Qué pasa cuando el saldo no cierra?",
@@ -106,7 +103,7 @@ export const faqs = [
   },
   {
     q: "¿El cliente necesita una cuenta?",
-    a: "No. El enlace alcanza. El estudio sí entra con Google, o con el mail del estudio mientras Google no esté configurado.",
+    a: "No. El enlace alcanza. El estudio entra con Google.",
   },
   {
     q: "¿Cómo se aplican las imputaciones?",
@@ -114,21 +111,21 @@ export const faqs = [
   },
   {
     q: "¿Cuánto tiempo se conservan los resultados?",
-    a: "En el conversor libre, el PDF y el resultado se descartan al terminar. En el portal, el resultado queda en la bandeja del estudio. Esta beta no borra esos resultados sola y todavía no hay una pantalla para eliminarlos.",
+    a: "En el conversor libre, el PDF y el resultado se descartan al terminar. En el portal, el resultado queda en la bandeja del estudio. Todavía no hay un borrado automático ni una pantalla para eliminarlos.",
   },
   {
     q: "¿Qué viene después?",
-    a: "Cuando termine la beta: cobro de la suscripción, envío de archivos al Drive del estudio, más lectores por banco, facturación en producción y, más adelante, el borrador de asientos a partir de las imputaciones.",
+    a: "Envío de archivos al Drive del estudio, más lectores por banco, facturación electrónica y, más adelante, el borrador de asientos a partir de las imputaciones.",
   },
 ];
 
 export const plans = [
   {
     id: "prueba",
-    name: "Prueba",
+    name: "Conversor",
     price: "Gratis",
     period: "",
-    detail: "Para ver el resultado con tus propios resúmenes.",
+    detail: "Para convertir tus propios resúmenes.",
     items: [
       "Conversor web, sin registrarte",
       "Cuentas y tarjetas",
@@ -136,7 +133,7 @@ export const plans = [
       "Si entrás al estudio: 5 conversiones exitosas por mes",
       "Sin portal de clientes",
     ],
-    cta: "Probar con mi PDF",
+    cta: "Convertir mi PDF",
     href: "/convertir",
     featured: false,
     paid: false,
@@ -146,7 +143,7 @@ export const plans = [
     name: "Freelance",
     price: "AR$ 9.990",
     period: "+ IVA / mes",
-    detail: "Referencia para cuando termine la beta. Hoy el portal se prueba sin cobro.",
+    detail: "Portal de clientes para un estudio chico.",
     items: [
       "Portal con un enlace personal por cliente",
       "Bandeja del estudio",
@@ -155,7 +152,7 @@ export const plans = [
       "Reglas de imputación por cliente o del estudio",
       "Excel descargable por archivo",
     ],
-    cta: "Probar el portal",
+    cta: "Entrar al estudio",
     href: "/entrar",
     featured: false,
     paid: true,
@@ -165,13 +162,13 @@ export const plans = [
     name: "Estudio",
     price: "AR$ 14.990",
     period: "+ IVA / mes",
-    detail: "Referencia para cuando termine la beta. Hoy el portal se prueba sin cobro.",
+    detail: "Portal de clientes para un estudio con más volumen.",
     items: [
       "Todo lo de Freelance",
-      "En esta beta no hay tope de clientes ni de conversiones",
-      "Mismo portal que Freelance mientras dure la beta",
+      "Sin tope de clientes ni de conversiones",
+      "Mismo portal que Freelance",
     ],
-    cta: "Probar el portal",
+    cta: "Entrar al estudio",
     href: "/entrar",
     featured: true,
     paid: true,
@@ -180,26 +177,17 @@ export const plans = [
 
 export const planConditions = [
   ["Conversor público, sin cuenta", "Sí", "Sí", "Sí"],
-  ["Conversiones con la cuenta en prueba", "5 exitosas por mes", "Sin tope en esta beta", "Sin tope en esta beta"],
+  ["Conversiones con la cuenta Conversor", "5 exitosas por mes", "Sin tope", "Sin tope"],
   ["Archivos por carga", "Hasta 5 PDF, 8 MB cada uno", "Hasta 5 PDF, 8 MB cada uno", "Hasta 5 PDF, 8 MB cada uno"],
   ["Portal, enlace personal y bandeja", "No", "Sí", "Sí"],
-  ["Clientes", "No", "Sin tope definido en esta beta", "Sin tope definido en esta beta"],
+  ["Clientes", "No", "Sin tope", "Sin tope"],
   ["Nombre y logo en el portal", "No", "Sí", "Sí"],
   ["Reglas de imputación", "No", "Por cliente o del estudio", "Por cliente o del estudio"],
   ["Conservación del resultado", "Se descarta al convertir", "Queda en la bandeja", "Queda en la bandeja"],
-  ["Cobro en esta beta", "No", "No", "No"],
-] as const;
-
-export const inDevelopment = [
-  "Facturación electrónica en homologación de ARCA",
-  "Armado y seguimiento de VEPs",
-  "Envío de archivos al Drive del estudio",
-  "Lectores dedicados por banco",
-  "Borrador de asientos a partir de las imputaciones",
 ] as const;
 
 export function planName(plan: PlanId): string {
-  if (plan === "prueba") return "Prueba";
+  if (plan === "prueba") return "Conversor";
   if (plan === "freelance") return "Freelance";
   if (plan === "estudio" || plan === "cowork") return "Estudio";
   return plan;

@@ -17,10 +17,10 @@ export default async function VepsPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-12">
-      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">En desarrollo</p>
+      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">ARCA</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight">VEPs</h1>
       <p className="mt-4 max-w-2xl text-ink/75">
-        Estamos desarrollando el armado y seguimiento de VEPs. Todavía no está disponible.
+        El armado y seguimiento de VEPs todavía no está disponible.
       </p>
       <div className="mt-10">
         <VepsPanel enabled={hasCowork(studio.plan)} />

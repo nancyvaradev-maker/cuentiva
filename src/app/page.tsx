@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { DemoFlow } from "@/components/demo-flow";
-import { banks, betaNotice, faqs } from "@/lib/site";
+import { banks, faqs } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -10,7 +10,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">
-              Beta para estudios contables
+              Para estudios contables
             </p>
             <h1 className="mt-4 max-w-xl text-4xl font-semibold tracking-tight text-ink lg:text-6xl">
               Tus extractos a Excel, con los saldos bajo control.
@@ -19,28 +19,27 @@ export default function HomePage() {
               Convertí extractos bancarios y resúmenes de tarjeta en planillas con una fila por movimiento e
               importes numéricos. Revisá el control de saldos y descargá el Excel para seguir trabajando.
             </p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink/65">{betaNotice}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/convertir"
                 className="rounded-full bg-violet-deep px-5 py-3 text-sm font-medium text-white hover:bg-ink"
               >
-                Probar con mi PDF
+                Convertir mi PDF
               </Link>
               <a
-                href="#ejemplo"
+                href="#excel"
                 className="rounded-full border border-line bg-white px-5 py-3 text-sm font-medium hover:border-violet"
               >
                 Ver cómo queda el Excel
               </a>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/70">
-              <li>Probá sin registrarte</li>
+              <li>Sin registrarte</li>
               <li>Cuentas y tarjetas</li>
               <li>Control de saldos</li>
             </ul>
           </div>
-          <div id="ejemplo">
+          <div id="excel">
             <DemoFlow />
           </div>
         </div>

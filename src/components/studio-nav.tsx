@@ -9,11 +9,8 @@ const LINKS = [
   { href: "/estudio/clientes", label: "Clientes" },
   { href: "/estudio/imputaciones", label: "Imputaciones" },
   { href: "/estudio/configuracion", label: "Configuración" },
-];
-
-const LATER = [
-  { href: "/estudio/facturacion", label: "Facturación · en desarrollo" },
-  { href: "/estudio/veps", label: "VEPs · en desarrollo" },
+  { href: "/estudio/facturacion", label: "Facturación" },
+  { href: "/estudio/veps", label: "VEPs" },
 ];
 
 export function StudioNav({ studioName }: { studioName: string }) {
@@ -27,14 +24,6 @@ export function StudioNav({ studioName }: { studioName: string }) {
           <nav className="flex flex-wrap gap-2" aria-label="Estudio">
             {LINKS.map((item) => (
               <NavLink key={item.href} href={item.href} label={item.label} current={isCurrent(pathname, item.href)} />
-            ))}
-          </nav>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="text-xs uppercase tracking-[0.14em] text-ink/45">Próximamente</p>
-          <nav className="flex flex-wrap gap-2" aria-label="Próximamente">
-            {LATER.map((item) => (
-              <NavLink key={item.href} href={item.href} label={item.label} current={isCurrent(pathname, item.href)} muted />
             ))}
           </nav>
         </div>

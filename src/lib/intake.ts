@@ -36,7 +36,7 @@ export async function intakeStudioFiles(input: {
     return {
       ok: false,
       partial: false,
-      error: "Se terminaron las 5 conversiones de prueba. Probá el portal para seguir.",
+      error: "Se terminaron las 5 conversiones del plan Conversor. Activá un plan para estudios para seguir.",
       files: [],
     };
   }

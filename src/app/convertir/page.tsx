@@ -15,7 +15,7 @@ export default function ConvertirPage() {
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink/75">
         Elegí el tipo de resumen y subí el PDF digital que descargaste del homebanking. Podés cargar hasta 5
         archivos por vez, de hasta 8 MB cada uno. El conversor público no pide cuenta y no tiene un tope
-        mensual. Si entrás al estudio en prueba, esa cuenta tiene 5 conversiones exitosas por mes.
+        mensual. Si entrás al estudio con el plan Conversor, esa cuenta tiene 5 conversiones exitosas por mes.
       </p>
       <div className="mt-10">
         <Converter />

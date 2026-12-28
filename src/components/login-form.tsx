@@ -44,7 +44,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
       ) : (
         <p className="rounded-2xl bg-paper px-4 py-3 text-sm text-ink/70">
           El ingreso con Google queda listo cuando cargues `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`.
-          Mientras tanto podés entrar con el mail del estudio para probar el portal.
+          Mientras tanto podés entrar con el mail del estudio.
         </p>
       )}
 

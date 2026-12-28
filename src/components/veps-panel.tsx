@@ -160,7 +160,7 @@ export function VepsPanel({ enabled }: { enabled: boolean }) {
   if (!enabled) {
     return (
       <div className="rounded-3xl border border-line bg-white p-6">
-        <p className="text-ink/75">Facturación y VEPs están en desarrollo.</p>
+        <p className="text-ink/75">Facturación y VEPs no están habilitados en este plan.</p>
         <Link href="/precios" className="mt-4 inline-flex rounded-full bg-violet-deep px-4 py-2 text-sm font-medium text-white">
           Ver condiciones
         </Link>

@@ -27,7 +27,7 @@ export default function PrivacidadPage() {
         para mostrarlo en el portal.
       </p>
       <p>
-        En esta beta, los resultados del portal quedan en la cuenta del estudio. No hay un plazo automático
+        Los resultados del portal quedan en la cuenta del estudio. No hay un plazo automático
         de conservación ni una pantalla para eliminarlos. El envío al Google Drive del estudio todavía no
         está conectado.
       </p>

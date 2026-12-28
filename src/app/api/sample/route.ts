@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     return new Response(Uint8Array.from(excel), {
       headers: {
         "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        "Content-Disposition": 'attachment; filename="cuentiva-ejemplo.xlsx"',
+        "Content-Disposition": 'attachment; filename="cuentiva-extracto.xlsx"',
         "Cache-Control": "no-store",
       },
     });
@@ -26,8 +26,8 @@ export async function GET(request: Request) {
   const filename = unsupported
     ? "cuentiva-no-soportado.pdf"
     : card
-      ? "cuentiva-ejemplo-tarjeta.pdf"
-      : "cuentiva-ejemplo-galicia.pdf";
+      ? "cuentiva-tarjeta.pdf"
+      : "cuentiva-galicia.pdf";
 
   return new Response(Buffer.from(bytes), {
     headers: {

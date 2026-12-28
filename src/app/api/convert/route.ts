@@ -17,7 +17,7 @@ export async function POST(request: Request) {
           {
             ok: false,
             code: "invalid",
-            error: "Se terminaron las 5 conversiones de prueba. Probá el portal para seguir.",
+            error: "Se terminaron las 5 conversiones del plan Conversor. Activá un plan para estudios para seguir.",
           },
           { status: 402 },
         );

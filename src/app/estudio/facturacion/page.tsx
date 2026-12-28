@@ -17,11 +17,11 @@ export default async function FacturacionPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-12">
-      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">En desarrollo</p>
+      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">ARCA</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight">Facturación electrónica</h1>
       <p className="mt-4 max-w-2xl text-ink/75">
-        Estamos probando la facturación electrónica en el entorno de homologación de ARCA. Todavía no está
-        disponible para emitir comprobantes reales desde Cuentiva.
+        La facturación electrónica de Cuentiva opera en el entorno de homologación de ARCA. Todavía no
+        emite comprobantes reales.
       </p>
       <div className="mt-10">
         <BillingPanel enabled={hasCowork(studio.plan)} />

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { betaNotice, inDevelopment } from "@/lib/site";
-
 export const metadata: Metadata = {
   title: "Cómo funciona",
   description:
@@ -52,12 +50,10 @@ export default function ComoFuncionaPage() {
         Cuentiva convierte tus extractos de cuenta y tarjeta en Excel, con controles para revisar el
         resultado antes de seguir trabajando.
       </p>
-      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/65">{betaNotice}</p>
-
       <section className="mt-12">
         <h2 className="text-2xl font-semibold tracking-tight">Convertí tus archivos</h2>
         <p className="mt-3 max-w-3xl text-ink/70">
-          Este recorrido es el mismo en la prueba y en los planes para estudios. Cambia lo que pasa después:
+          Este recorrido es el mismo en el conversor y en los planes para estudios. Cambia lo que pasa después:
           si el archivo se descarta o si queda en la bandeja.
         </p>
         <ol className="mt-6 grid gap-4 md:grid-cols-2">
@@ -95,32 +91,18 @@ export default function ComoFuncionaPage() {
         </p>
       </section>
 
-      <section className="mt-12">
-        <h2 className="text-2xl font-semibold tracking-tight">En desarrollo</h2>
-        <p className="mt-3 max-w-3xl text-ink/70">
-          Estas funciones no forman parte de lo que se prueba hoy como beneficio del plan.
-        </p>
-        <ul className="mt-6 grid gap-3 md:grid-cols-2">
-          {inDevelopment.map((item) => (
-            <li key={item} className="rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink/80">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <div className="mt-10 flex flex-wrap gap-3">
         <Link
           href="/convertir"
           className="inline-flex rounded-full bg-violet-deep px-5 py-3 text-sm font-medium text-white hover:bg-ink"
         >
-          Probar con mi PDF
+          Convertir mi PDF
         </Link>
         <Link
           href="/precios"
           className="inline-flex rounded-full border border-line bg-white px-5 py-3 text-sm font-medium hover:border-violet"
         >
-          Ver condiciones de la beta
+          Ver planes
         </Link>
       </div>
     </div>

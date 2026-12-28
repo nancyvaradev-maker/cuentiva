@@ -21,11 +21,6 @@ export default function ContactoPage() {
         <a href={`mailto:${product.email}`} className="mt-1 block text-2xl font-semibold text-violet-deep">
           {product.email}
         </a>
-        {product.emailConfirmed ? null : (
-          <p className="mt-4 text-sm leading-relaxed text-ink/70">
-            Falta confirmar el correo operativo de Cuentiva. Mientras tanto, este es el contacto publicado.
-          </p>
-        )}
         <p className="mt-4 text-sm leading-relaxed text-ink/70">
           No adjuntes extractos reales por mail si podés evitarlo. Para calibrar, alcanza con un PDF de
           muestra sin datos sensibles, o con el formato del resumen.

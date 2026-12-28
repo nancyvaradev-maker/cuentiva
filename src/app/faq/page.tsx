@@ -4,7 +4,7 @@ import { faqs } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Preguntas frecuentes",
-  description: "PDF soportados, control de saldos, bandeja del estudio y condiciones de la beta.",
+  description: "PDF soportados, control de saldos, bandeja del estudio y planes de Cuentiva.",
 };
 
 export default function FaqPage() {

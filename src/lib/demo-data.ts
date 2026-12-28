@@ -64,7 +64,7 @@ export const demoMovements: Movement[] = [
 ];
 
 export const demoAccountStatement: StatementResult = {
-  filename: "cuentiva-ejemplo-galicia.pdf",
+  filename: "cuentiva-galicia.pdf",
   bank: "galicia",
   bankLabel: "Banco Galicia",
   cardBrand: null,

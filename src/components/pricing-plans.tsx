@@ -50,11 +50,10 @@ export function PricingPlans() {
   return (
     <div className="space-y-8">
       <article className="rounded-3xl border border-violet-deep bg-white p-6 shadow-[0_18px_40px_-28px_rgba(110,50,233,0.7)]">
-        <p className="text-sm font-medium text-violet-deep">Acceso de la beta</p>
-        <h2 className="mt-3 text-3xl font-semibold">Probá el portal gratis durante la beta.</h2>
+        <p className="text-sm font-medium text-violet-deep">Portal de clientes</p>
+        <h2 className="mt-3 text-3xl font-semibold">Abrí el portal del estudio.</h2>
         <p className="mt-3 max-w-2xl text-ink/75">
-          Creá clientes, compartí sus enlaces y recibí los resultados en la bandeja. Durante esta etapa no se
-          realizan cobros.
+          Creá clientes, compartí sus enlaces y recibí los resultados en la bandeja.
         </p>
         <ul className="mt-5 space-y-2 text-sm text-ink/80">
           <li>Portal con un enlace personal por cliente</li>
@@ -69,23 +68,19 @@ export function PricingPlans() {
             onClick={() => void activate()}
             className="inline-flex rounded-full bg-violet-deep px-4 py-2 text-sm font-medium text-white hover:bg-ink disabled:opacity-60"
           >
-            {portalActive ? "Portal de prueba activo" : busy ? "Abriendo…" : "Probar el portal"}
+            {portalActive ? "Portal activo" : busy ? "Abriendo…" : "Abrir el portal"}
           </button>
           <Link
             href="/convertir"
             className="inline-flex rounded-full border border-line px-4 py-2 text-sm font-medium hover:border-violet"
           >
-            Probar el conversor
+            Ir al conversor
           </Link>
         </div>
       </article>
 
       <section>
-        <h2 className="text-2xl font-semibold tracking-tight">Referencias de planes</h2>
-        <p className="mt-2 max-w-2xl text-sm text-ink/70">
-          Estos importes no se cobran en esta beta. Quedan como referencia y no definen las condiciones
-          futuras.
-        </p>
+        <h2 className="text-2xl font-semibold tracking-tight">Planes</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {plans.map((plan) => (
             <article key={plan.id} className="rounded-3xl border border-line bg-white p-6">

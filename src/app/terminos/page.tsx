@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Términos",
-  description: "Condiciones de uso del conversor, la beta y el portal de clientes de Cuentiva.",
+  description: "Condiciones de uso del conversor y el portal de clientes de Cuentiva.",
 };
 
 export default function TerminosPage() {
@@ -25,10 +25,9 @@ export default function TerminosPage() {
         sus clientes, y de compartir el enlace del portal solo con quien corresponda.
       </p>
       <p>
-        Cuentiva está en beta. Durante esta etapa no se realizan cobros. Los importes publicados son una
-        referencia para cuando exista la suscripción.
+        Los planes y precios publicados en Precios son los del servicio.
       </p>
-      <p>El servicio se ofrece tal como está, mientras armamos las etapas siguientes del producto.</p>
+      <p>El servicio se ofrece tal como está.</p>
     </article>
   );
 }

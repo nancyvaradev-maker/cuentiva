@@ -46,7 +46,7 @@ export function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto max-w-6xl px-5 py-4 text-xs text-ink/50">
-          © 2026 Cuentiva. Beta sin cobro. El conversor libre procesa el PDF y lo descarta.
+          © 2026 Cuentiva. El conversor libre procesa el PDF y lo descarta.
         </p>
       </div>
     </footer>

@@ -36,7 +36,7 @@ export function Header() {
             href="/convertir"
             className="hidden rounded-full bg-violet-deep px-4 py-2 text-sm font-medium text-white hover:bg-ink sm:inline-flex"
           >
-            Probar con mi PDF
+            Convertir mi PDF
           </Link>
           <button
             type="button"
