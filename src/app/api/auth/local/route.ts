@@ -1,8 +1,8 @@
-import { clearLegacySessionCookie, googleEnabled, serializeSessionCookie, sessionCookie } from "@/lib/session";
+import { clearLegacySessionCookie, localLoginAllowed, serializeSessionCookie, sessionCookie } from "@/lib/session";
 import { upsertStudio } from "@/lib/store";
 
 export async function POST(request: Request) {
-  if (googleEnabled() && process.env.NODE_ENV === "production") {
+  if (!localLoginAllowed()) {
     return Response.json({ error: "Usá el ingreso con Google." }, { status: 400 });
   }
 

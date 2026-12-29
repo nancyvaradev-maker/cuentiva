@@ -7,8 +7,14 @@ const COOKIE = "cuentiva_session";
 const LEGACY_COOKIE = "extracta_session";
 
 function secret() {
-  return process.env.AUTH_SECRET || "cuadre-dev-secret-change-me";
+  if (process.env.AUTH_SECRET) return process.env.AUTH_SECRET;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("Falta AUTH_SECRET.");
+  }
+  return "cuadre-dev-secret-change-me";
 }
+
+export { localLoginAllowed } from "@/lib/auth-local";
 
 function sign(value: string) {
   return createHmac("sha256", secret()).update(value).digest("base64url");

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { ControlSummaryCard } from "@/components/control-summary";
+import { HelpTip } from "@/components/help-tip";
 import { MovementsTable } from "@/components/movements-table";
 import type { ControlSummary } from "@/lib/controls";
 import { countExactMovements, countMatchingMovements } from "@/lib/imputations";
@@ -89,7 +90,10 @@ export function UploadReview({ uploadId }: { uploadId: string }) {
     <div className="space-y-6">
       <div>
         <p className="text-sm text-ink/65">{upload.clientName}</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">{upload.filename}</h1>
+        <h1 className="mt-2 flex items-center gap-2 text-3xl font-semibold tracking-tight">
+          {upload.filename}
+          <HelpTip text="Revisá los movimientos, el control de saldos y bajá el Excel. Desde acá también podés imputar cuentas." />
+        </h1>
         {upload.status === "ok" ? (
           <a
             href={`/api/uploads/${upload.id}/excel`}
@@ -107,7 +111,10 @@ export function UploadReview({ uploadId }: { uploadId: string }) {
       {upload.status === "ok" ? (
         <form onSubmit={save} className="space-y-4 rounded-3xl border border-line bg-white p-5">
           <div>
-            <h2 className="text-lg font-semibold">Imputar movimientos de este archivo</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold">
+              Imputar movimientos de este archivo
+              <HelpTip text="Asignás una cuenta a los movimientos con esa descripción exacta. Podés corregir solo este archivo o guardar una regla para los próximos." />
+            </h2>
             <p className="mt-2 text-sm text-ink/70">
               Asigná una cuenta a los movimientos cuya descripción coincida exactamente con este texto.
               Eso corrige este archivo. Una regla reutilizable se crea solo si elegís un alcance.

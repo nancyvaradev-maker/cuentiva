@@ -3,11 +3,15 @@ CREATE TABLE IF NOT EXISTS studios (
   email TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
   picture TEXT,
-  plan TEXT NOT NULL DEFAULT 'prueba',
+  plan TEXT NOT NULL DEFAULT 'estudio',
   cuit TEXT,
   logo_ext TEXT,
+  help_enabled BOOLEAN NOT NULL DEFAULT true,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE studios ADD COLUMN IF NOT EXISTS help_enabled BOOLEAN NOT NULL DEFAULT true;
+ALTER TABLE studios ALTER COLUMN plan SET DEFAULT 'estudio';
 
 CREATE TABLE IF NOT EXISTS clients (
   id TEXT PRIMARY KEY,
@@ -154,3 +158,20 @@ CREATE TABLE IF NOT EXISTS vep_schedules (
 );
 
 CREATE INDEX IF NOT EXISTS vep_schedules_studio_id_idx ON vep_schedules (studio_id);
+
+ALTER TABLE arca_credentials ADD COLUMN IF NOT EXISTS cert_expires_at TIMESTAMPTZ;
+ALTER TABLE invoices ADD COLUMN IF NOT EXISTS operation_id TEXT;
+ALTER TABLE invoices ADD COLUMN IF NOT EXISTS issuer_cuit TEXT;
+ALTER TABLE invoices ADD COLUMN IF NOT EXISTS issuer_name TEXT;
+ALTER TABLE veps ADD COLUMN IF NOT EXISTS concepto TEXT;
+ALTER TABLE veps ADD COLUMN IF NOT EXISTS subconcepto TEXT;
+ALTER TABLE veps ADD COLUMN IF NOT EXISTS vencimiento_obligacion TEXT;
+ALTER TABLE veps ADD COLUMN IF NOT EXISTS vencimiento_volante TEXT;
+
+CREATE UNIQUE INDEX IF NOT EXISTS invoices_operation_id_idx
+  ON invoices (operation_id)
+  WHERE operation_id IS NOT NULL;
+
+CREATE UNIQUE INDEX IF NOT EXISTS invoices_authorized_number_idx
+  ON invoices (client_id, environment, punto_venta, cbte_tipo, cbte_nro)
+  WHERE status = 'authorized' AND cbte_nro IS NOT NULL;

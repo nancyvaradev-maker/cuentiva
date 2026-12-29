@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { LoginForm } from "@/components/login-form";
-import { googleEnabled } from "@/lib/session";
+import { LoginLimitPopup } from "@/components/login-limit-popup";
+import { googleEnabled, localLoginAllowed } from "@/lib/session";
 
 export const instant = false;
 
@@ -22,7 +23,8 @@ export default function EntrarPage() {
       </p>
       <div className="mt-8">
         <Suspense>
-          <LoginForm googleEnabled={googleEnabled()} />
+          <LoginLimitPopup />
+          <LoginForm googleEnabled={googleEnabled()} allowLocalLogin={localLoginAllowed()} />
         </Suspense>
       </div>
     </div>

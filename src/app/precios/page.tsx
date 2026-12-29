@@ -14,12 +14,11 @@ export default function PreciosPage() {
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">Precios</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight">Planes para estudios.</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink/75">
-        El conversor público no pide cuenta. Con Freelance o Estudio creás clientes, compartís sus enlaces y
-        recibís los resultados en la bandeja.
+        El conversor público no pide cuenta. Hasta que termine la beta, Estudio es el plan gratis por
+        defecto: creás clientes, compartís sus enlaces y recibís los resultados en la bandeja.
       </p>
       <p className="mt-3 max-w-2xl text-ink/70">
-        El conversor público no tiene un tope mensual. Si entrás al estudio con el plan Conversor, esa
-        cuenta tiene 5 conversiones exitosas por mes.
+        Los precios de los planes se publican próximamente.
       </p>
       <div className="mt-10">
         <PricingPlans />

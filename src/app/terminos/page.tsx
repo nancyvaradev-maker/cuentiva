@@ -25,7 +25,8 @@ export default function TerminosPage() {
         sus clientes, y de compartir el enlace del portal solo con quien corresponda.
       </p>
       <p>
-        Los planes y precios publicados en Precios son los del servicio.
+        Hasta que termine la beta, Estudio es el plan gratis por defecto del estudio virtual. Los precios
+        se publican próximamente en Precios.
       </p>
       <p>El servicio se ofrece tal como está.</p>
     </article>

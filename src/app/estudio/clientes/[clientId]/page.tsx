@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 
 import { ClientLinkActions } from "@/components/client-link-actions";
 import { ClientUploads } from "@/components/client-uploads";
+import { HeadingWithHelp } from "@/components/help-tip";
 import { getSessionStudio } from "@/lib/session";
 import { getClientForStudio } from "@/lib/store";
 
@@ -22,14 +23,22 @@ export default async function ClientePage({ params }: { params: Promise<{ client
   return (
     <div className="mx-auto max-w-5xl px-5 py-12">
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">Cliente</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight">{client.name}</h1>
+      <HeadingWithHelp
+        className="mt-3"
+        title={client.name}
+        help="Este es el portal del cliente. Copiá el enlace y compartilo para que suba sus comprobantes. Lo que carga llega a la bandeja."
+      />
       <p className="mt-2 text-sm text-ink/65">
         {client.cuit ? `CUIT ${client.cuit}` : "Sin CUIT"}
         {client.email ? ` · ${client.email}` : " · Sin correo"}
       </p>
       <ClientLinkActions clientId={client.id} clientName={client.name} />
       <div className="mt-10">
-        <h2 className="text-xl font-semibold">Archivos recibidos</h2>
+        <HeadingWithHelp
+          as="h2"
+          title="Archivos recibidos"
+          help="PDF que llegaron de este cliente. Abrilos para revisar los movimientos o bajá el Excel."
+        />
         <div className="mt-4">
           <ClientUploads clientId={client.id} />
         </div>

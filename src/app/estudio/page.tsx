@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
+import { HeadingWithHelp, HelpTip } from "@/components/help-tip";
 import { LogoutButton } from "@/components/logout-button";
 import { summarizeUpload } from "@/lib/controls";
 import { getSessionStudio } from "@/lib/session";
@@ -31,7 +32,11 @@ export default async function EstudioPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-violet-deep">Estudio virtual</p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight">{studio.name}</h1>
+          <HeadingWithHelp
+            className="mt-3"
+            title={studio.name}
+            help="Acá ves el estado del estudio virtual: clientes, archivos en la bandeja, conversiones y si el portal está activo."
+          />
           <p className="mt-2 text-ink/70">
             {studio.email} · plan {planName(studio.plan)}
             {studio.cuit ? ` · CUIT ${studio.cuit}` : ""}
@@ -41,12 +46,29 @@ export default async function EstudioPage() {
       </div>
 
       <div className="mt-10 grid gap-4 md:grid-cols-4">
-        <Stat label="Clientes" value={String(clients.length)} />
-        <Stat label="Bandeja" value={String(uploads.length)} />
-        <Stat label="Conversiones" value={String(usage.conversions)} />
+        <Stat
+          label="Clientes"
+          value={String(clients.length)}
+          help="Cantidad de clientes creados. Cada uno tiene un enlace personal para subir comprobantes."
+        />
+        <Stat
+          label="Bandeja"
+          value={String(uploads.length)}
+          help="Archivos que llegaron de tus clientes o que subiste vos. Desde ahí revisás el resultado y bajás el Excel."
+        />
+        <Stat
+          label="Conversiones"
+          value={String(usage.conversions)}
+          help="Conversiones de este mes. En el plan Conversor hay un cupo; en los planes para estudios no hay tope."
+        />
         <Stat
           label={credits === null ? "Portal" : "Créditos"}
           value={credits === null ? (hasPortal(studio.plan) ? "Activo" : "Requiere un plan para estudios") : `${credits} de ${TRIAL_CONVERSIONS}`}
+          help={
+            credits === null
+              ? "El portal permite crear clientes y recibir sus PDF en la bandeja. Se habilita con los planes para estudios."
+              : "Conversiones que te quedan este mes en el plan Conversor."
+          }
         />
       </div>
 
@@ -81,10 +103,13 @@ export default async function EstudioPage() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, help }: { label: string; value: string; help: string }) {
   return (
     <div className="rounded-2xl border border-line bg-white p-5">
-      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink/45">{label}</p>
+      <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink/45">
+        {label}
+        <HelpTip text={help} />
+      </p>
       <p className="mt-2 text-2xl font-semibold">{value}</p>
     </div>
   );

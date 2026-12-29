@@ -1,10 +1,14 @@
+import { HelpTip } from "@/components/help-tip";
 import { formatAmount } from "@/lib/money";
 import type { ControlSummary } from "@/lib/controls";
 
 export function ControlSummaryCard({ summary }: { summary: ControlSummary }) {
   return (
     <section className="rounded-3xl border border-line bg-white p-5">
-      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-violet-deep">Control de saldos</p>
+      <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-violet-deep">
+        Control de saldos
+        <HelpTip text="En cuentas se controla la cadena de saldos. En tarjetas, el cierre del período. Eso ayuda a detectar diferencias; revisá el resultado contra el PDF." />
+      </p>
       <h2 className="mt-2 text-xl font-semibold">{summary.statusLabel}</h2>
       <p className="mt-2 text-sm text-ink/75">{summary.headline}</p>
       <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

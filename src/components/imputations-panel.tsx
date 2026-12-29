@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { HelpTip } from "@/components/help-tip";
+
 type ImputationRow = {
   id: string;
   pattern: string;
@@ -79,7 +81,10 @@ export function ImputationsPanel() {
   return (
     <div className="space-y-6">
       <form onSubmit={create} className="space-y-4 rounded-3xl border border-line bg-white p-5">
-        <p className="text-sm text-ink/75">Asigná una cuenta a los movimientos cuya descripción contenga este texto.</p>
+        <p className="flex items-center gap-2 text-sm text-ink/75">
+          Asigná una cuenta a los movimientos cuya descripción contenga este texto.
+          <HelpTip text="La regla se aplica a los próximos archivos. Si varias coinciden, primero vale la del cliente, después la del estudio y, en el mismo alcance, el texto más largo." />
+        </p>
         <label className="block text-sm">
           Texto que debe contener la descripción
           <input

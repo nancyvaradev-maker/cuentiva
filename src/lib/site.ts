@@ -67,7 +67,7 @@ export const faqs = [
   },
   {
     q: "¿Cómo funcionan los planes para estudios?",
-    a: "El conversor público no pide cuenta y no tiene un tope mensual. Si entrás al estudio con el plan Conversor, esa cuenta tiene 5 conversiones exitosas por mes. Con Freelance o Estudio creás el cliente, compartís su enlace personal y recibís el resultado en la bandeja.",
+    a: "El conversor público no pide cuenta. Sin entrar, convertís hasta 2 extractos de cuenta y 2 resúmenes de tarjeta; el tercero de cualquiera de los dos pide ingresar. Hasta que termine la beta, Estudio es el plan gratis por defecto del estudio virtual: creás el cliente, compartís su enlace personal y recibís el resultado en la bandeja. Los precios se publican próximamente.",
   },
   {
     q: "¿Por qué puede fallar un procesamiento?",
@@ -75,7 +75,7 @@ export const faqs = [
   },
   {
     q: "¿Qué pasa si la conversión falla?",
-    a: "Cuentiva muestra el motivo y no arma el Excel. Una conversión fallida no consume el cupo del plan Conversor. En el portal, el intento queda registrado en la bandeja para que el estudio lo vea.",
+    a: "Cuentiva muestra el motivo y no arma el Excel. En el portal, el intento queda registrado en la bandeja para que el estudio lo vea.",
   },
   {
     q: "¿Qué pasa cuando el saldo no cierra?",
@@ -115,7 +115,7 @@ export const faqs = [
   },
   {
     q: "¿Qué viene después?",
-    a: "Envío de archivos al Drive del estudio, más lectores por banco, facturación electrónica y, más adelante, el borrador de asientos a partir de las imputaciones.",
+    a: "Envío de archivos al Drive del estudio, más lectores por banco y, más adelante, el borrador de asientos a partir de las imputaciones.",
   },
 ];
 
@@ -125,12 +125,11 @@ export const plans = [
     name: "Conversor",
     price: "Gratis",
     period: "",
-    detail: "Para convertir tus propios resúmenes.",
+    detail: "Para convertir tus propios resúmenes, sin cuenta.",
     items: [
       "Conversor web, sin registrarte",
       "Cuentas y tarjetas",
       "Control de saldos y Excel",
-      "Si entrás al estudio: 5 conversiones exitosas por mes",
       "Sin portal de clientes",
     ],
     cta: "Convertir mi PDF",
@@ -141,8 +140,8 @@ export const plans = [
   {
     id: "freelance",
     name: "Freelance",
-    price: "AR$ 9.990",
-    period: "+ IVA / mes",
+    price: "Próximamente",
+    period: "",
     detail: "Portal de clientes para un estudio chico.",
     items: [
       "Portal con un enlace personal por cliente",
@@ -160,30 +159,37 @@ export const plans = [
   {
     id: "estudio",
     name: "Estudio",
-    price: "AR$ 14.990",
-    period: "+ IVA / mes",
-    detail: "Portal de clientes para un estudio con más volumen.",
+    price: "Próximamente",
+    period: "Gratis hasta que termine la beta",
+    detail: "Plan por defecto del estudio virtual.",
     items: [
-      "Todo lo de Freelance",
-      "Sin tope de clientes ni de conversiones",
-      "Mismo portal que Freelance",
+      "Portal con un enlace personal por cliente",
+      "Bandeja del estudio",
+      "También podés subir archivos vos",
+      "Portal con nombre y logo del estudio",
+      "Reglas de imputación por cliente o del estudio",
+      "Excel descargable por archivo",
+      "Facturación electrónica, cuando esté el certificado",
+      "VEPs, cuando esté el certificado",
     ],
     cta: "Entrar al estudio",
     href: "/entrar",
     featured: true,
-    paid: true,
+    paid: false,
   },
 ] as const;
 
 export const planConditions = [
   ["Conversor público, sin cuenta", "Sí", "Sí", "Sí"],
-  ["Conversiones con la cuenta Conversor", "5 exitosas por mes", "Sin tope", "Sin tope"],
+  ["Conversiones con la cuenta del estudio", "No aplica", "Sin tope", "Sin tope"],
   ["Archivos por carga", "Hasta 5 PDF, 8 MB cada uno", "Hasta 5 PDF, 8 MB cada uno", "Hasta 5 PDF, 8 MB cada uno"],
   ["Portal, enlace personal y bandeja", "No", "Sí", "Sí"],
   ["Clientes", "No", "Sin tope", "Sin tope"],
   ["Nombre y logo en el portal", "No", "Sí", "Sí"],
   ["Reglas de imputación", "No", "Por cliente o del estudio", "Por cliente o del estudio"],
   ["Conservación del resultado", "Se descarta al convertir", "Queda en la bandeja", "Queda en la bandeja"],
+  ["Facturación electrónica", "No", "No", "En pausa hasta el certificado"],
+  ["VEPs", "No", "No", "En pausa hasta el certificado"],
 ] as const;
 
 export function planName(plan: PlanId): string {

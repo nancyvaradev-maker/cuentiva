@@ -3,7 +3,13 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
+export function LoginForm({
+  googleEnabled,
+  allowLocalLogin,
+}: {
+  googleEnabled: boolean;
+  allowLocalLogin: boolean;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [name, setName] = useState("");
@@ -48,6 +54,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
         </p>
       )}
 
+      {allowLocalLogin ? (
       <form onSubmit={enterLocal} className="space-y-3">
         <label className="block text-sm">
           Nombre del estudio
@@ -77,6 +84,7 @@ export function LoginForm({ googleEnabled }: { googleEnabled: boolean }) {
           {busy ? "Entrando…" : "Entrar al estudio"}
         </button>
       </form>
+      ) : null}
       {error ? <p className="text-sm text-warn">{error}</p> : null}
     </div>
   );

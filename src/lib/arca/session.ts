@@ -1,3 +1,4 @@
+import { certificateExpired } from "@/lib/arca/certs";
 import { arcaEnvironment, type ArcaEnvironment } from "@/lib/arca/env";
 import { decryptSecret } from "@/lib/arca/secrets";
 import { requestAccessTicket, type AccessTicket } from "@/lib/arca/wsaa";
@@ -17,6 +18,9 @@ export async function ticketForClient(studioId: string, clientId: string, servic
   }
   if (!credential.punto_venta) {
     throw new Error("Indicá el punto de venta habilitado para webservices.");
+  }
+  if (certificateExpired(credential.cert_pem)) {
+    throw new Error("El certificado de este cliente está vencido o todavía no es válido.");
   }
 
   const cached = await getTicket(credential.id, service);

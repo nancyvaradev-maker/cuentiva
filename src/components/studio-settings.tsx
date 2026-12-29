@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 
+import { HelpTip, useHelp } from "@/components/help-tip";
 import { planName } from "@/lib/site";
 import type { PlanId } from "@/lib/types";
 
 type StudioResponse = {
-  studio: { name: string; cuit: string | null; plan: PlanId; email: string };
+  studio: { name: string; cuit: string | null; plan: PlanId; email: string; helpEnabled: boolean };
   usage: { conversions: number; files: number };
   credits: number | null;
   trialLimit: number;
@@ -14,12 +15,14 @@ type StudioResponse = {
 };
 
 export function StudioSettings() {
+  const { enabled: helpEnabled, setEnabled: setHelpEnabled } = useHelp();
   const [data, setData] = useState<StudioResponse | null>(null);
   const [name, setName] = useState("");
   const [cuit, setCuit] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const [logoVersion, setLogoVersion] = useState(0);
+  const [savingHelp, setSavingHelp] = useState(false);
 
   async function load() {
     const response = await fetch("/api/studio");
@@ -31,6 +34,7 @@ export function StudioSettings() {
     setData(payload);
     setName(payload.studio.name);
     setCuit(payload.studio.cuit ?? "");
+    setHelpEnabled(payload.studio.helpEnabled !== false);
   }
 
   useEffect(() => {
@@ -44,6 +48,7 @@ export function StudioSettings() {
         setData(payload);
         setName(payload.studio.name);
         setCuit(payload.studio.cuit ?? "");
+        setHelpEnabled(payload.studio.helpEnabled !== false);
       })
       .catch(() => setError("No pude leer la configuración."));
   }, []);
@@ -82,12 +87,38 @@ export function StudioSettings() {
     await load();
   }
 
+  async function saveHelp(disabled: boolean) {
+    const nextEnabled = !disabled;
+    const previous = helpEnabled;
+    setError(null);
+    setSaved(null);
+    setHelpEnabled(nextEnabled);
+    setSavingHelp(true);
+    const response = await fetch("/api/studio", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ helpEnabled: nextEnabled }),
+    });
+    const payload = (await response.json()) as { error?: string };
+    setSavingHelp(false);
+    if (!response.ok) {
+      setHelpEnabled(previous);
+      setError(payload.error ?? "No pude guardar la ayuda.");
+      return;
+    }
+    setSaved(nextEnabled ? "Ayuda activada." : "Ayuda desactivada. Los signos de pregunta quedan ocultos.");
+    await load();
+  }
+
   if (!data) return <p className="text-sm text-ink/65">Cargando configuración…</p>;
 
   return (
     <div className="space-y-6">
       <form onSubmit={save} className="space-y-4 rounded-3xl border border-line bg-white p-5">
-        <h2 className="text-xl font-semibold">Estudio y portal</h2>
+        <h2 className="flex items-center gap-2 text-xl font-semibold">
+          Estudio y portal
+          <HelpTip text="Estos datos se muestran en el enlace personal de cada cliente. El logo es opcional." />
+        </h2>
         <p className="text-sm text-ink/70">El nombre y el logo aparecen en el enlace personal de cada cliente.</p>
         {data.logoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -125,6 +156,23 @@ export function StudioSettings() {
           Guardar
         </button>
       </form>
+
+      <section className="rounded-3xl border border-line bg-white p-5">
+        <h2 className="text-xl font-semibold">Ayuda</h2>
+        <label className="mt-4 flex items-start gap-3 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={!helpEnabled}
+            disabled={savingHelp}
+            onChange={(event) => void saveHelp(event.target.checked)}
+          />
+          <span>
+            <span className="font-medium">Desactivar ayuda</span>
+            <span className="mt-1 block text-ink/70">Oculta los signos de pregunta del estudio virtual.</span>
+          </span>
+        </label>
+      </section>
 
       <section className="rounded-3xl border border-line bg-white p-5">
         <h2 className="text-xl font-semibold">Plan y consumo</h2>

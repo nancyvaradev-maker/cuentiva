@@ -13,6 +13,7 @@ export type Studio = {
   plan: PlanId;
   cuit: string | null;
   logoExt: LogoExt | null;
+  helpEnabled: boolean;
   createdAt: string;
 };
 
@@ -67,6 +68,7 @@ type StudioRow = {
   plan: PlanId;
   cuit: string | null;
   logo_ext: LogoExt | null;
+  help_enabled: boolean | null;
   created_at: Date | string;
 };
 
@@ -114,6 +116,7 @@ function mapStudio(row: StudioRow): Studio {
     plan: row.plan,
     cuit: row.cuit,
     logoExt: row.logo_ext,
+    helpEnabled: row.help_enabled !== false,
     createdAt: iso(row.created_at),
   };
 }
@@ -174,7 +177,7 @@ export async function upsertStudio(input: {
 
   const created = await query<StudioRow>(
     `INSERT INTO studios (id, email, name, picture, plan)
-     VALUES ($1, $2, $3, $4, 'prueba')
+     VALUES ($1, $2, $3, $4, 'estudio')
      RETURNING *`,
     [createId("est"), input.email, input.name, input.picture ?? null],
   );
@@ -193,14 +196,14 @@ export async function setStudioPlan(studioId: string, plan: PlanId): Promise<Stu
 
 export async function updateStudio(
   studioId: string,
-  patch: { name?: string; cuit?: string | null; logoExt?: LogoExt | null },
+  patch: { name?: string; cuit?: string | null; logoExt?: LogoExt | null; helpEnabled?: boolean },
 ): Promise<Studio | null> {
   const current = await getStudio(studioId);
   if (!current) return null;
 
   const result = await query<StudioRow>(
     `UPDATE studios
-     SET name = $2, cuit = $3, logo_ext = $4
+     SET name = $2, cuit = $3, logo_ext = $4, help_enabled = $5
      WHERE id = $1
      RETURNING *`,
     [
@@ -208,6 +211,7 @@ export async function updateStudio(
       patch.name !== undefined ? patch.name : current.name,
       patch.cuit !== undefined ? patch.cuit : current.cuit,
       patch.logoExt !== undefined ? patch.logoExt : current.logoExt,
+      patch.helpEnabled !== undefined ? patch.helpEnabled : current.helpEnabled,
     ],
   );
   return result.rows[0] ? mapStudio(result.rows[0]) : null;
@@ -218,7 +222,7 @@ export function hasPortal(plan: PlanId): boolean {
 }
 
 export function hasCowork(plan: PlanId): boolean {
-  return plan === "cowork";
+  return plan === "estudio" || plan === "cowork";
 }
 
 export function currentMonth(): string {

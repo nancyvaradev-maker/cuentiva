@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 
+import { HelpProvider } from "@/components/help-tip";
 import { StudioNav } from "@/components/studio-nav";
 import { getSessionStudio } from "@/lib/session";
 
@@ -10,9 +11,9 @@ export default async function EstudioLayout({ children }: LayoutProps<"/estudio"
   if (!studio) redirect("/entrar");
 
   return (
-    <div>
+    <HelpProvider enabled={studio.helpEnabled}>
       <StudioNav studioName={studio.name} />
       {children}
-    </div>
+    </HelpProvider>
   );
 }

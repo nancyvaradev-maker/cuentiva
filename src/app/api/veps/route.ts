@@ -4,6 +4,9 @@ import { parseAmount, PAYMENT_ENTITIES, VEP_TAXES } from "@/lib/arca/money";
 import { createVep, listSchedules, listVeps, markSchedulePeriod } from "@/lib/billing-store";
 import { getClientForStudio } from "@/lib/store";
 
+const MANUAL_NOTE =
+  "Este registro no genera un VEP en ARCA ni efectúa un pago. Generalo en Presentación de DDJJ y Pagos y cargá el número acá.";
+
 export async function GET() {
   const studio = await requireCoworkStudio();
   if (!isStudio(studio)) return studio;
@@ -22,9 +25,13 @@ export async function POST(request: Request) {
     action?: "create" | "from-schedules";
     clientId?: string;
     impuesto?: number;
+    concepto?: string;
+    subconcepto?: string;
     periodo?: string;
     importe?: string | number;
     entidadPago?: number;
+    vencimientoObligacion?: string;
+    vencimientoVolante?: string;
   };
 
   if (body.action === "from-schedules") {
@@ -41,10 +48,14 @@ export async function POST(request: Request) {
           cuit: client.cuit,
           impuesto: schedule.impuesto,
           impuestoLabel: schedule.impuestoLabel,
+          concepto: null,
+          subconcepto: null,
           periodo: period,
           importe: schedule.importe,
           entidadPago: schedule.entidadPago,
-          notes: `Programado para el día ${schedule.dayOfMonth}. Generá el número en ARCA, en Presentación de DDJJ y Pagos.`,
+          vencimientoObligacion: null,
+          vencimientoVolante: null,
+          notes: `Recordatorio del día ${schedule.dayOfMonth}. ${MANUAL_NOTE}`,
         }),
       );
       await markSchedulePeriod(studio.id, schedule.id, period);
@@ -72,10 +83,14 @@ export async function POST(request: Request) {
     cuit: client.cuit,
     impuesto: tax.id,
     impuestoLabel: tax.label,
+    concepto: body.concepto?.trim() || null,
+    subconcepto: body.subconcepto?.trim() || null,
     periodo,
     importe,
     entidadPago: entity.id,
-    notes: "Listo para generar en ARCA: Presentación de DDJJ y Pagos, Nuevo VEP.",
+    vencimientoObligacion: body.vencimientoObligacion?.trim() || null,
+    vencimientoVolante: body.vencimientoVolante?.trim() || null,
+    notes: MANUAL_NOTE,
   });
   return Response.json({ vep, veps: await listVeps(studio.id) });
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
+import { HelpTip } from "@/components/help-tip";
 import { needsControlAttention, type ControlSummary } from "@/lib/controls";
 
 type UploadRow = {
@@ -124,6 +125,10 @@ export function InboxPanel({ portalEnabled }: { portalEnabled: boolean }) {
   return (
     <div className="space-y-6">
       <div className="rounded-3xl border border-line bg-white p-5">
+        <div className="mb-4 flex items-center gap-2">
+          <p className="text-sm font-medium">Subir archivos</p>
+          <HelpTip text="Elegí extracto de cuenta o resumen de tarjeta, asignalo a un cliente si corresponde y subí el PDF digital del homebanking." />
+        </div>
         <div className="flex flex-wrap gap-2">
           {[
             ["cuenta", "Extracto de cuenta"],
@@ -177,7 +182,8 @@ export function InboxPanel({ portalEnabled }: { portalEnabled: boolean }) {
         {error ? <p className="mt-3 text-sm text-warn">{error}</p> : null}
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <HelpTip text="Exitosos: controles correctos. Con diferencias: el saldo no cierra. Verificación incompleta: faltan datos o el PDF no se pudo convertir. Todos: muestra todos los archivos." />
         {[
           ["exitosos", "Exitosos"],
           ["diferencias", "Con diferencias"],

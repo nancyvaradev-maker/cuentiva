@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { HelpTip } from "@/components/help-tip";
+
 type ClientRow = {
   id: string;
   name: string;
@@ -98,8 +100,9 @@ export function ClientsPanel({ portalEnabled }: { portalEnabled: boolean }) {
   return (
     <div className="space-y-6">
       <form onSubmit={create} className="space-y-4 rounded-3xl border border-line bg-white p-5">
-        <p className="text-sm text-ink/75">
+        <p className="flex items-center gap-2 text-sm text-ink/75">
           Ingresá el nombre del cliente para generar su enlace. Podés agregar CUIT y correo si los necesitás.
+          <HelpTip text="Al crear el cliente se genera un enlace personal. Compartilo para que suba sus comprobantes sin usuario ni contraseña." />
         </p>
         <label className="block text-sm">
           Nombre del cliente

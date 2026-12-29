@@ -43,6 +43,19 @@ export function certificateMatchesKey(certPem: string, privateKeyPem: string): b
   return publicKey.n.compareTo(privateKey.n) === 0 && publicKey.e.compareTo(privateKey.e) === 0;
 }
 
+export function certificateValidity(certPem: string): { notBefore: Date; notAfter: Date } {
+  const certificate = forge.pki.certificateFromPem(certPem);
+  return {
+    notBefore: certificate.validity.notBefore,
+    notAfter: certificate.validity.notAfter,
+  };
+}
+
+export function certificateExpired(certPem: string, now = new Date()): boolean {
+  const { notBefore, notAfter } = certificateValidity(certPem);
+  return now < notBefore || now > notAfter;
+}
+
 export function certificateCuit(certPem: string): string | null {
   const certificate = forge.pki.certificateFromPem(certPem);
   const field = certificate.subject.getField("serialNumber");

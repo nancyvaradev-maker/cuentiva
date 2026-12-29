@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 
+import { HelpTip } from "@/components/help-tip";
 import { DOC_TYPES, INVOICE_TYPES, IVA_CONDITIONS, IVA_RATES } from "@/lib/arca/money";
 
 type ClientOption = { id: string; name: string; cuit: string | null };
@@ -11,12 +12,15 @@ type Credential = {
   alias: string;
   puntoVenta: number | null;
   hasCertificate: boolean;
+  certExpiresAt: string | null;
   status: string;
   lastError: string | null;
 };
 type Invoice = {
   id: string;
   clientId: string;
+  issuerName: string | null;
+  issuerCuit: string | null;
   cbteTipo: number;
   cbteNro: number | null;
   docNro: string;
@@ -25,7 +29,17 @@ type Invoice = {
   cae: string | null;
   status: string;
   arcaError: string | null;
+  environment: string;
   createdAt: string;
+};
+
+const STATUS_LABEL: Record<string, string> = {
+  draft: "Borrador",
+  processing: "En proceso",
+  authorized: "Autorizado",
+  rejected: "Rechazado",
+  unknown: "Resultado por confirmar",
+  error: "Rechazado",
 };
 
 export function BillingPanel({ enabled }: { enabled: boolean }) {
@@ -46,11 +60,13 @@ export function BillingPanel({ enabled }: { enabled: boolean }) {
   const [neto, setNeto] = useState("");
   const [ivaId, setIvaId] = useState(5);
   const [batch, setBatch] = useState("");
+  const [review, setReview] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const selected = credentials.find((item) => item.clientId === clientId);
+  const selectedClient = clients.find((item) => item.id === clientId);
   const clientName = useMemo(() => {
     return Object.fromEntries(clients.map((client) => [client.id, client.name]));
   }, [clients]);
@@ -118,9 +134,13 @@ export function BillingPanel({ enabled }: { enabled: boolean }) {
       setError(data.error ?? "No pude completar el paso.");
       return;
     }
-    if (action === "test") setNotice(`El certificado responde. Última factura C: ${data.lastFacturaC ?? 0}.`);
+    if (action === "test") {
+      setNotice(
+        `El certificado autenticó y consultó la última factura C: ${data.lastFacturaC ?? 0}. Eso no prueba todavía un CAE.`,
+      );
+    }
     if (action === "csr") setNotice("CSR generado. Descargalo y subilo a WSASS de ARCA.");
-    if (action === "certificate") setNotice("Certificado guardado.");
+    if (action === "certificate") setNotice("Certificado guardado. Todavía falta probar la conexión.");
     await load();
   }
 
@@ -145,9 +165,10 @@ export function BillingPanel({ enabled }: { enabled: boolean }) {
       setError(failed[0]?.error ?? data.error ?? "ARCA no autorizó la factura.");
       return;
     }
-    setNotice(items.length === 1 ? "Factura autorizada." : `${items.length} facturas autorizadas.`);
+    setNotice(items.length === 1 ? "Factura autorizada en homologación." : `${items.length} facturas autorizadas en homologación.`);
     setNeto("");
     setBatch("");
+    setReview(false);
   }
 
   if (!enabled) {
@@ -161,41 +182,72 @@ export function BillingPanel({ enabled }: { enabled: boolean }) {
     );
   }
 
+  const missing = [
+    !selectedClient?.cuit ? "CUIT del emisor" : null,
+    !selected?.hasCertificate ? "certificado" : null,
+    !selected?.puntoVenta ? "punto de venta" : null,
+  ].filter(Boolean);
+
   return (
     <div className="space-y-6">
       <div className="rounded-3xl border border-line bg-white p-5">
-        <p className="text-sm text-ink/70">
+        <p className="text-sm font-medium text-warn">Prueba: no es un comprobante fiscal de producción</p>
+        <p className="mt-2 text-sm text-ink/70">
           Ambiente {environment === "prod" ? "producción" : "homologación"}
           {arcaStatus ? `. ${arcaStatus}` : ""}
         </p>
       </div>
 
       <section className="rounded-3xl border border-line bg-white p-5">
-        <h2 className="text-xl font-semibold">Certificado del cliente</h2>
+        <h2 className="flex items-center gap-2 text-xl font-semibold">
+          Certificado del cliente
+          <HelpTip text="Cuentiva genera la clave y el CSR. El certificado lo emite ARCA y se pega acá. Hoy opera en homologación." />
+        </h2>
         <p className="mt-2 text-sm text-ink/70">
-          Cuentiva genera la clave y el CSR. El certificado lo emite ARCA y se pega acá. La clave privada queda cifrada.
+          El emisor es el cliente elegido, no el mail del estudio. Cuentiva genera la clave y el CSR. El certificado lo
+          emite ARCA. La clave privada queda cifrada.
         </p>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
-          <select value={clientId} onChange={(event) => setClientId(event.target.value)} className="rounded-xl border border-line px-3 py-2">
-            <option value="">Elegí un cliente</option>
-            {clients.map((client) => (
-              <option key={client.id} value={client.id}>
-                {client.name} {client.cuit ? `· ${client.cuit}` : "· sin CUIT"}
-              </option>
-            ))}
-          </select>
-          <input
-            value={puntoVenta}
-            onChange={(event) => setPuntoVenta(event.target.value)}
-            placeholder="Punto de venta"
-            className="rounded-xl border border-line px-3 py-2"
-          />
+          <label className="text-sm">
+            Cliente emisor
+            <select
+              value={clientId}
+              onChange={(event) => setClientId(event.target.value)}
+              className="mt-1 w-full rounded-xl border border-line px-3 py-2"
+            >
+              <option value="">Elegí un cliente</option>
+              {clients.map((client) => (
+                <option key={client.id} value={client.id}>
+                  {client.name} {client.cuit ? `· ${client.cuit}` : "· sin CUIT"}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm">
+            Punto de venta
+            <input
+              value={puntoVenta}
+              onChange={(event) => setPuntoVenta(event.target.value)}
+              placeholder="Punto de venta"
+              className="mt-1 w-full rounded-xl border border-line px-3 py-2"
+            />
+          </label>
         </div>
         <p className="mt-3 text-sm text-ink/65">
           {selected
-            ? `Estado: ${selected.hasCertificate ? "certificado listo" : "falta el certificado"} · alias ${selected.alias}`
+            ? `Estado: ${selected.hasCertificate ? "certificado cargado" : "falta el certificado"} · alias ${selected.alias}${
+                selected.puntoVenta ? ` · PV ${selected.puntoVenta}` : " · falta punto de venta"
+              }${selected.certExpiresAt ? ` · vence ${selected.certExpiresAt.slice(0, 10)}` : ""}`
             : "Todavía no hay CSR para este cliente."}
         </p>
+        {missing.length ? (
+          <p className="mt-2 text-sm text-warn">Falta {missing.join(", ")} para pedir un CAE.</p>
+        ) : (
+          <p className="mt-2 text-sm text-ink/65">
+            Hay certificado y punto de venta. Probá la conexión antes de emitir. Cargar el archivo no alcanza para marcar
+            listo.
+          </p>
+        )}
         <div className="mt-4 flex flex-wrap gap-2">
           <button type="button" disabled={!clientId || busy} onClick={() => void postCredential("csr")} className="rounded-full bg-violet-deep px-4 py-2 text-sm font-medium text-white">
             Generar CSR
@@ -229,7 +281,10 @@ export function BillingPanel({ enabled }: { enabled: boolean }) {
       </section>
 
       <section className="rounded-3xl border border-line bg-white p-5">
-        <h2 className="text-xl font-semibold">Emitir factura</h2>
+        <h2 className="flex items-center gap-2 text-xl font-semibold">
+          Emitir factura
+          <HelpTip text="La emisión usa el certificado del cliente en homologación de ARCA. Todavía no genera comprobantes reales." />
+        </h2>
         <div className="mt-4 grid gap-3 md:grid-cols-2">
           <select value={cbteTipo} onChange={(event) => setCbteTipo(Number(event.target.value))} className="rounded-xl border border-line px-3 py-2">
             {INVOICE_TYPES.map((item) => (
@@ -260,18 +315,55 @@ export function BillingPanel({ enabled }: { enabled: boolean }) {
             ))}
           </select>
         </div>
-        <button
-          type="button"
-          disabled={!clientId || busy}
-          onClick={() =>
-            void issue([
-              { clientId, cbteTipo, concepto, docTipo, docNro, receptorNombre, condicionIvaReceptor: condicion, neto, ivaId },
-            ])
-          }
-          className="mt-4 rounded-full bg-violet-deep px-4 py-2 text-sm font-medium text-white"
-        >
-          Pedir CAE
-        </button>
+        {!review ? (
+          <button
+            type="button"
+            disabled={!clientId || busy}
+            onClick={() => setReview(true)}
+            className="mt-4 rounded-full bg-violet-deep px-4 py-2 text-sm font-medium text-white"
+          >
+            Revisar factura
+          </button>
+        ) : (
+          <div className="mt-4 rounded-2xl bg-paper p-4 text-sm">
+            <p className="font-medium">Revisión antes de pedir el CAE</p>
+            <p className="mt-2">Emisor: {selectedClient?.name ?? "sin cliente"} · CUIT {selectedClient?.cuit ?? "faltante"}</p>
+            <p>Receptor: {receptorNombre || "sin nombre"} · {docNro || "sin documento"}</p>
+            <p>
+              {INVOICE_TYPES.find((item) => item.id === cbteTipo)?.label} · neto {neto || "0"} · ambiente{" "}
+              {environment === "prod" ? "producción" : "homologación"}
+            </p>
+            <p className="mt-2 text-warn">Prueba: no es un comprobante fiscal de producción</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={!clientId || busy}
+                onClick={() =>
+                  void issue([
+                    {
+                      clientId,
+                      operationId: `op_${crypto.randomUUID().replace(/-/g, "")}`,
+                      cbteTipo,
+                      concepto,
+                      docTipo,
+                      docNro,
+                      receptorNombre,
+                      condicionIvaReceptor: condicion,
+                      neto,
+                      ivaId,
+                    },
+                  ])
+                }
+                className="rounded-full bg-violet-deep px-4 py-2 text-sm font-medium text-white"
+              >
+                Pedir CAE
+              </button>
+              <button type="button" onClick={() => setReview(false)} className="rounded-full border border-line px-4 py-2 text-sm">
+                Volver
+              </button>
+            </div>
+          </div>
+        )}
         <textarea
           value={batch}
           onChange={(event) => setBatch(event.target.value)}
@@ -290,6 +382,7 @@ export function BillingPanel({ enabled }: { enabled: boolean }) {
                 const [lineDoc, nombre, lineNeto, lineCondicion] = line.split(";");
                 return {
                   clientId,
+                  operationId: `op_${crypto.randomUUID().replace(/-/g, "")}`,
                   cbteTipo,
                   concepto,
                   docTipo: 80,
@@ -304,7 +397,7 @@ export function BillingPanel({ enabled }: { enabled: boolean }) {
           }}
           className="mt-3 rounded-full border border-line px-4 py-2 text-sm"
         >
-          Emitir lote
+          Emitir lote en homologación
         </button>
       </section>
 
@@ -317,12 +410,19 @@ export function BillingPanel({ enabled }: { enabled: boolean }) {
         {invoices.map((invoice) => (
           <article key={invoice.id} className="rounded-2xl border border-line bg-white p-4">
             <p className="font-medium">
-              {clientName[invoice.clientId] ?? invoice.clientId} · {invoice.cbteTipo === 1 ? "A" : invoice.cbteTipo === 6 ? "B" : "C"}{" "}
-              {invoice.cbteNro ?? "s/n"} · ${invoice.impTotal.toFixed(2)}
+              {invoice.issuerName || clientName[invoice.clientId] || invoice.clientId} ·{" "}
+              {invoice.cbteTipo === 1 ? "A" : invoice.cbteTipo === 6 ? "B" : "C"} {invoice.cbteNro ?? "s/n"} · $
+              {invoice.impTotal.toFixed(2)}
             </p>
             <p className="mt-1 text-sm text-ink/65">
-              {invoice.receptorNombre || invoice.docNro} · {invoice.status === "authorized" ? `CAE ${invoice.cae}` : invoice.arcaError}
+              {invoice.receptorNombre || invoice.docNro} · {STATUS_LABEL[invoice.status] ?? invoice.status}
+              {invoice.status === "authorized" ? ` · CAE ${invoice.cae}` : invoice.arcaError ? ` · ${invoice.arcaError}` : ""}
             </p>
+            {invoice.status === "authorized" ? (
+              <a href={`/api/invoices/${invoice.id}/pdf`} className="mt-3 inline-flex rounded-full border border-line px-3 py-1.5 text-sm">
+                Descargar PDF
+              </a>
+            ) : null}
           </article>
         ))}
       </section>

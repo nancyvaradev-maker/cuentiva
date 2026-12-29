@@ -94,7 +94,7 @@ export type ConvertSuccess = {
 export type ConvertFailure = {
   ok: false;
   error: string;
-  code: "unsupported" | "empty" | "invalid" | "too-large";
+  code: "unsupported" | "empty" | "invalid" | "too-large" | "login";
 };
 
 export type ConvertResponse = ConvertSuccess | ConvertFailure;

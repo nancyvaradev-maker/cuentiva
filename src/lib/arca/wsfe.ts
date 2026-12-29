@@ -30,19 +30,47 @@ export type InvoiceAuth = {
   observaciones: string | null;
 };
 
+export type ConsultedInvoice = {
+  found: boolean;
+  cae: string | null;
+  caeVto: string | null;
+  cbteNro: number | null;
+  resultado: string | null;
+  impTotal: number | null;
+};
+
+export class ArcaTransportError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ArcaTransportError";
+  }
+}
+
+export class ArcaBusinessError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ArcaBusinessError";
+  }
+}
+
 async function soap(environment: ArcaEnvironment, action: string, body: string): Promise<string> {
-  const response = await fetch(arcaEndpoints(environment).wsfe, {
-    method: "POST",
-    headers: {
-      "Content-Type": "text/xml; charset=utf-8",
-      SOAPAction: `http://ar.gov.afip.dif.FEV1/${action}`,
-    },
-    body,
-  });
+  let response: Response;
+  try {
+    response = await fetch(arcaEndpoints(environment).wsfe, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/xml; charset=utf-8",
+        SOAPAction: `http://ar.gov.afip.dif.FEV1/${action}`,
+      },
+      body,
+    });
+  } catch (error) {
+    throw new ArcaTransportError(error instanceof Error ? error.message : "No hubo respuesta de ARCA.");
+  }
   const xml = await response.text();
   const fault = xmlTag(xml, "faultstring");
   if (!response.ok || fault) {
-    throw new Error(fault || "El webservice de factura electrónica no respondió.");
+    throw new ArcaTransportError(fault || "El webservice de factura electrónica no respondió.");
   }
   return xml;
 }
@@ -110,8 +138,55 @@ export async function lastAuthorizedNumber(input: {
   );
 
   const error = serviceErrors(xml);
-  if (error) throw new Error(error);
+  if (error) throw new ArcaBusinessError(error);
   return Number(xmlTag(xml, "CbteNro") ?? "0");
+}
+
+export function parseAuthorizeResponse(xml: string, fallbackNro: number): InvoiceAuth {
+  const error = serviceErrors(xml);
+  const resultado = xmlTag(xml, "Resultado") ?? "";
+  const cae = xmlTag(xml, "CAE");
+  const caeVto = xmlTag(xml, "CAEFchVto");
+  const observations = xmlTags(xml, "Obs")
+    .map((block) => xmlTag(block, "Msg"))
+    .filter(Boolean)
+    .join(" · ");
+
+  if (error || resultado === "R" || !cae || !caeVto) {
+    throw new ArcaBusinessError(error || observations || "ARCA rechazó el comprobante.");
+  }
+
+  return {
+    cae,
+    caeVto,
+    cbteNro: Number(xmlTag(xml, "CbteDesde") ?? fallbackNro),
+    resultado,
+    observaciones: observations || null,
+  };
+}
+
+export function parseConsultResponse(xml: string): ConsultedInvoice {
+  const error = serviceErrors(xml);
+  if (error && /602|no existe|inexistente/i.test(error)) {
+    return { found: false, cae: null, caeVto: null, cbteNro: null, resultado: null, impTotal: null };
+  }
+  if (error) throw new ArcaBusinessError(error);
+
+  const cae = xmlTag(xml, "CodAutorizacion") ?? xmlTag(xml, "CAE");
+  const caeVto = xmlTag(xml, "FchVto") ?? xmlTag(xml, "CAEFchVto");
+  const cbteNro = xmlTag(xml, "CbteDesde");
+  if (!cae || !cbteNro) {
+    return { found: false, cae: null, caeVto: null, cbteNro: null, resultado: xmlTag(xml, "Resultado"), impTotal: null };
+  }
+
+  return {
+    found: true,
+    cae,
+    caeVto,
+    cbteNro: Number(cbteNro),
+    resultado: xmlTag(xml, "Resultado"),
+    impTotal: xmlTag(xml, "ImpTotal") ? Number(xmlTag(xml, "ImpTotal")) : null,
+  };
 }
 
 export async function authorizeInvoice(input: {
@@ -180,24 +255,35 @@ export async function authorizeInvoice(input: {
 </soapenv:Envelope>`,
   );
 
-  const error = serviceErrors(xml);
-  const resultado = xmlTag(xml, "Resultado") ?? "";
-  const cae = xmlTag(xml, "CAE");
-  const caeVto = xmlTag(xml, "CAEFchVto");
-  const observations = xmlTags(xml, "Obs")
-    .map((block) => xmlTag(block, "Msg"))
-    .filter(Boolean)
-    .join(" · ");
+  return parseAuthorizeResponse(xml, invoice.cbteNro);
+}
 
-  if (error || resultado === "R" || !cae || !caeVto) {
-    throw new Error(error || observations || "ARCA rechazó el comprobante.");
-  }
+export async function consultInvoice(input: {
+  environment: ArcaEnvironment;
+  ticket: AccessTicket;
+  cuit: string;
+  puntoVenta: number;
+  cbteTipo: number;
+  cbteNro: number;
+}): Promise<ConsultedInvoice> {
+  const xml = await soap(
+    input.environment,
+    "FECompConsultar",
+    `<?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ar="http://ar.gov.afip.dif.FEV1/">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <ar:FECompConsultar>
+      ${authXml(input.ticket, input.cuit)}
+      <ar:FeCompConsReq>
+        <ar:CbteTipo>${input.cbteTipo}</ar:CbteTipo>
+        <ar:CbteNro>${input.cbteNro}</ar:CbteNro>
+        <ar:PtoVta>${input.puntoVenta}</ar:PtoVta>
+      </ar:FeCompConsReq>
+    </ar:FECompConsultar>
+  </soapenv:Body>
+</soapenv:Envelope>`,
+  );
 
-  return {
-    cae,
-    caeVto,
-    cbteNro: Number(xmlTag(xml, "CbteDesde") ?? invoice.cbteNro),
-    resultado,
-    observaciones: observations || null,
-  };
+  return parseConsultResponse(xml);
 }

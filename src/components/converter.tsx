@@ -1,10 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 import { MovementsTable } from "@/components/movements-table";
 import { formatAmount } from "@/lib/money";
 import type { ConvertResponse, StatementKind, StatementResult } from "@/lib/types";
+
+type GuestRemaining = { cuenta: number; tarjeta: number } | null;
 
 const LANES: {
   kind: StatementKind;
@@ -33,15 +36,40 @@ const LANES: {
 ];
 
 export function Converter() {
+  const router = useRouter();
   const [busyKind, setBusyKind] = useState<StatementKind | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Extract<ConvertResponse, { ok: true }> | null>(null);
   const [activeKind, setActiveKind] = useState<StatementKind | null>(null);
   const [files, setFiles] = useState<File[]>([]);
+  const [guest, setGuest] = useState<GuestRemaining | undefined>(undefined);
   const cuentaInput = useRef<HTMLInputElement>(null);
   const tarjetaInput = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    void refreshGuest();
+  }, []);
+
+  async function refreshGuest() {
+    try {
+      const response = await fetch("/api/auth/me");
+      const data = (await response.json()) as { guest?: GuestRemaining };
+      setGuest(data.guest ?? null);
+    } catch {
+      setGuest(undefined);
+    }
+  }
+
+  function goToLogin() {
+    router.push("/entrar?motivo=limite");
+  }
+
   async function convert(kind: StatementKind, selected: File[]) {
+    if (guest && selected.length > guest[kind]) {
+      goToLogin();
+      return;
+    }
+
     setBusyKind(kind);
     setActiveKind(kind);
     setFiles(selected);
@@ -55,10 +83,15 @@ export function Converter() {
       const response = await fetch("/api/convert", { method: "POST", body });
       const data = (await response.json()) as ConvertResponse;
       if (!data.ok) {
+        if (data.code === "login") {
+          goToLogin();
+          return;
+        }
         setError(data.error);
         return;
       }
       setResult(data);
+      await refreshGuest();
     } catch {
       setError("No pude convertir el archivo. Probá de nuevo.");
     } finally {
@@ -107,11 +140,25 @@ export function Converter() {
               </p>
               <p className="mt-2 text-lg font-medium">{lane.title}</p>
               <p className="mt-2 text-sm text-ink/65">{lane.detail}</p>
-              <p className="mt-3 text-sm text-ink/55">Hasta 5 PDF, 8 MB cada uno. No se guardan.</p>
+              <p className="mt-3 text-sm text-ink/55">
+                {guest
+                  ? guest[lane.kind] === 0
+                    ? "Sin entrar ya usaste los 2 PDF de este tipo. El siguiente pide ingresar."
+                    : `Sin entrar te ${guest[lane.kind] === 1 ? "queda 1 PDF" : `quedan ${guest[lane.kind]} PDF`} de este tipo. Hasta 5 por vez, 8 MB cada uno.`
+                  : guest === null
+                    ? "Hasta 5 PDF, 8 MB cada uno. No se guardan."
+                    : "Hasta 5 PDF, 8 MB cada uno."}
+              </p>
               <button
                 type="button"
                 disabled={busyKind !== null}
-                onClick={() => inputFor(lane.kind).current?.click()}
+                onClick={() => {
+                  if (guest && guest[lane.kind] === 0) {
+                    goToLogin();
+                    return;
+                  }
+                  inputFor(lane.kind).current?.click();
+                }}
                 className="mt-4 inline-flex rounded-full bg-violet-deep px-4 py-2 text-sm font-medium text-white hover:bg-ink disabled:opacity-60"
               >
                 {lane.action}

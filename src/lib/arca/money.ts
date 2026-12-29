@@ -12,6 +12,27 @@ export function roundMoney(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
+export function toCents(value: number): number {
+  return Math.round(value * 100);
+}
+
+export function fromCents(cents: number): number {
+  return cents / 100;
+}
+
+export function invoiceAmounts(input: { cbteTipo: number; neto: number; ivaRate: number }) {
+  const netoCents = toCents(input.neto);
+  if (input.cbteTipo === 11) {
+    return { impNeto: fromCents(netoCents), impIva: 0, impTotal: fromCents(netoCents) };
+  }
+  const ivaCents = Math.round(netoCents * input.ivaRate);
+  return {
+    impNeto: fromCents(netoCents),
+    impIva: fromCents(ivaCents),
+    impTotal: fromCents(netoCents + ivaCents),
+  };
+}
+
 export const IVA_RATES = [
   { id: 5, label: "21%", rate: 0.21 },
   { id: 4, label: "10,5%", rate: 0.105 },

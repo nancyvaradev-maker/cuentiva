@@ -1,4 +1,11 @@
-import { createArcaKeyAndCsr, certificateCuit, certificateMatchesKey, normalizeCertificatePem } from "@/lib/arca/certs";
+import {
+  createArcaKeyAndCsr,
+  certificateCuit,
+  certificateExpired,
+  certificateMatchesKey,
+  certificateValidity,
+  normalizeCertificatePem,
+} from "@/lib/arca/certs";
 import { arcaEnvironment, cuitDigits } from "@/lib/arca/env";
 import { isStudio, requireCoworkStudio } from "@/lib/arca/guard";
 import { decryptSecret, encryptSecret } from "@/lib/arca/secrets";
@@ -73,12 +80,16 @@ export async function POST(request: Request) {
       if (certCuit && certCuit !== cuitDigits(client.cuit)) {
         return Response.json({ error: "El certificado es de otro CUIT." }, { status: 400 });
       }
+      if (certificateExpired(certPem)) {
+        return Response.json({ error: "Ese certificado está vencido o todavía no es válido." }, { status: 400 });
+      }
       const puntoVenta = Number(body.puntoVenta);
       const credential = await saveCertificate({
         studioId: studio.id,
         clientId: client.id,
         environment,
         certPem,
+        certExpiresAt: certificateValidity(certPem).notAfter,
         puntoVenta: Number.isInteger(puntoVenta) && puntoVenta > 0 ? puntoVenta : null,
       });
       return Response.json({ credential });

@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { HelpTip } from "@/components/help-tip";
+
 export function ClientLinkActions({ clientId, clientName }: { clientId: string; clientName: string }) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
@@ -33,9 +35,12 @@ export function ClientLinkActions({ clientId, clientName }: { clientId: string; 
 
   return (
     <div className="mt-6 space-y-3">
-      <p className="max-w-2xl text-sm text-ink/75">
-        Este enlace es el portal de {clientName}. El cliente lo abre, elige extracto de cuenta o resumen de
-        tarjeta y sube el PDF. No necesita usuario ni contraseña. Lo que carga llega a la bandeja del estudio.
+      <p className="flex max-w-2xl items-start gap-2 text-sm text-ink/75">
+        <span>
+          Este enlace es el portal de {clientName}. El cliente lo abre, elige extracto de cuenta o resumen de
+          tarjeta y sube el PDF. No necesita usuario ni contraseña. Lo que carga llega a la bandeja del estudio.
+        </span>
+        <HelpTip text="Copiá este enlace y mandáselo al cliente. Si eliminás el cliente, el enlace deja de funcionar. Los archivos que ya llegaron quedan en la bandeja." />
       </p>
       <p className="break-all font-mono text-xs text-ink/50">{link}</p>
       <div className="flex flex-wrap gap-2">

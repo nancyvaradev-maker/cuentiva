@@ -53,7 +53,8 @@ export function PricingPlans() {
         <p className="text-sm font-medium text-violet-deep">Portal de clientes</p>
         <h2 className="mt-3 text-3xl font-semibold">Abrí el portal del estudio.</h2>
         <p className="mt-3 max-w-2xl text-ink/75">
-          Creá clientes, compartí sus enlaces y recibí los resultados en la bandeja.
+          Hasta que termine la beta, Estudio es el plan gratis por defecto. Creá clientes, compartí sus
+          enlaces y recibí los resultados en la bandeja.
         </p>
         <ul className="mt-5 space-y-2 text-sm text-ink/80">
           <li>Portal con un enlace personal por cliente</li>

@@ -22,12 +22,13 @@ Abrí [http://localhost:3457](http://localhost:3457).
 - Link por cliente para que suba extractos o resúmenes
 - Lista del estudio con los archivos recibidos
 - Facturación electrónica en homologación de ARCA, con CSR y certificado por cliente
-- VEPs del estudio: alta, programación mensual y seguimiento del número
+- VEPs del estudio: preparación manual, recordatorio mensual y seguimiento del número
 
 ## Variables
 
 ```
 AUTH_SECRET=
+ARCA_SECRET=
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 DATABASE_URL=

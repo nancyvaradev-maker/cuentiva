@@ -14,7 +14,7 @@ const convertSteps = [
   },
   {
     title: "Subí los PDF",
-    text: "Usá el PDF digital del homebanking. Podés cargar hasta 5 archivos por vez, de hasta 8 MB cada uno.",
+    text: "Usá el PDF digital del homebanking. Podés cargar hasta 5 archivos por vez, de hasta 8 MB cada uno. Sin entrar, el conversor deja 2 extractos de cuenta y 2 resúmenes de tarjeta.",
   },
   {
     title: "Revisá el control",

@@ -27,11 +27,10 @@ Lista al 28 de diciembre de 2026. Lo que ya funciona queda fuera: conversor de c
 
 ## Facturación y VEPs
 
-- [ ] Probar un CAE real en homologación. Hace falta el certificado de ARCA del cliente: el CSR ya se genera, pero sin certificado el pedido queda rechazado.
+- [ ] Probar un CAE real en homologación. Hace falta el certificado de ARCA del cliente: el CSR ya se genera, pero sin certificado no hay ticket ni CAE.
 - [ ] Facturación en producción. El código ya tiene los endpoints de producción; el ambiente por defecto es `ARCA_ENV=homo`. Falta certificado de producción, punto de venta real y el paso de homologación a producción.
-- [ ] Comprobante descargable de la factura. Hoy se guarda el CAE y el número; no hay PDF de la factura.
-- [ ] Generación automática del VEP. La API oficial de ARCA es solo para organismos con convenio. Hoy Cuentiva arma el volante, lo programa y el estudio carga el número que saca en Presentación de DDJJ y Pagos.
-- [ ] Seguimiento automático del pago del VEP. Hoy el estado pagado se marca a mano.
+- [ ] Generación automática del VEP. La API oficial de ARCA es solo para organismos con convenio. Hoy Cuentiva prepara el registro y el estudio carga el número que saca en Presentación de DDJJ y Pagos.
+- [ ] Seguimiento automático del pago del VEP. Hoy el estudio informa el pago a mano. Eso no es una confirmación de ARCA.
 
 ## Datos de prueba
 
