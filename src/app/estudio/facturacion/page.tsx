@@ -26,7 +26,7 @@ export default async function FacturacionPage() {
       <HeadingWithHelp
         className="mt-3"
         title="Facturación electrónica"
-        help="Queda en pausa hasta que esté el certificado de ARCA."
+        help="Opera en homologación de ARCA. El certificado lo carga el estudio para cada cliente emisor."
       />
       <p className="mt-4 max-w-2xl text-ink/75">
         {open

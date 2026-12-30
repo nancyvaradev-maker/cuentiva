@@ -1,5 +1,5 @@
 export function arcaModulesOpen() {
-  return false;
+  return true;
 }
 
 export const ARCA_LOCKED_MESSAGE =

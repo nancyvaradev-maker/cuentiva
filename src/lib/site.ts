@@ -169,8 +169,8 @@ export const plans = [
       "Portal con nombre y logo del estudio",
       "Reglas de imputación por cliente o del estudio",
       "Excel descargable por archivo",
-      "Facturación electrónica, cuando esté el certificado",
-      "VEPs, cuando esté el certificado",
+      "Facturación electrónica en homologación",
+      "VEPs de preparación manual",
     ],
     cta: "Entrar al estudio",
     href: "/entrar",
@@ -188,8 +188,8 @@ export const planConditions = [
   ["Nombre y logo en el portal", "No", "Sí", "Sí"],
   ["Reglas de imputación", "No", "Por cliente o del estudio", "Por cliente o del estudio"],
   ["Conservación del resultado", "Se descarta al convertir", "Queda en la bandeja", "Queda en la bandeja"],
-  ["Facturación electrónica", "No", "No", "En pausa hasta el certificado"],
-  ["VEPs", "No", "No", "En pausa hasta el certificado"],
+  ["Facturación electrónica", "No", "No", "Homologación"],
+  ["VEPs", "No", "No", "Preparación manual"],
 ] as const;
 
 export function planName(plan: PlanId): string {

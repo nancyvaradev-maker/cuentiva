@@ -9,8 +9,8 @@ const LINKS = [
   { href: "/estudio/clientes", label: "Clientes" },
   { href: "/estudio/imputaciones", label: "Imputaciones" },
   { href: "/estudio/configuracion", label: "Configuración" },
-  { href: "/estudio/facturacion", label: "Facturación", locked: true },
-  { href: "/estudio/veps", label: "VEPs", locked: true },
+  { href: "/estudio/facturacion", label: "Facturación" },
+  { href: "/estudio/veps", label: "VEPs" },
 ];
 
 export function StudioNav({ studioName }: { studioName: string }) {
@@ -28,7 +28,6 @@ export function StudioNav({ studioName }: { studioName: string }) {
                 href={item.href}
                 label={item.label}
                 current={isCurrent(pathname, item.href)}
-                locked={item.locked}
               />
             ))}
           </nav>
@@ -46,25 +45,11 @@ function NavLink({
   href,
   label,
   current,
-  locked = false,
 }: {
   href: string;
   label: string;
   current: boolean;
-  locked?: boolean;
 }) {
-  if (locked) {
-    return (
-      <span
-        aria-disabled="true"
-        title="Disponible cuando esté el certificado de ARCA"
-        className="cursor-not-allowed rounded-full border border-line bg-paper px-3 py-1.5 text-sm text-ink/40"
-      >
-        {label}
-      </span>
-    );
-  }
-
   return (
     <Link
       href={href}

@@ -26,7 +26,7 @@ export default async function VepsPage() {
       <HeadingWithHelp
         className="mt-3"
         title="VEPs"
-        help="Queda en pausa hasta que esté el certificado de ARCA."
+        help="Preparación manual. Cuentiva no genera el VEP ni paga: el número se carga después de sacarlo en ARCA."
       />
       <p className="mt-4 max-w-2xl text-ink/75">
         {open
