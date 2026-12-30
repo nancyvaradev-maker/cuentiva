@@ -234,12 +234,27 @@ function looksLikeHeader(line: string): boolean {
   );
 }
 
-function openingFromLine(line: string, kind: StatementKind): number | null {
+function openingFromLine(line: string): number | null {
+  const label = line.match(/saldo anterior|saldo inicial|saldo al inicio/i);
+  if (!label || label.index === undefined) return null;
+  const afterLabel = findAmounts(line.slice(label.index + label[0].length));
+  if (afterLabel.length > 0) return afterLabel[0].value;
+  return findAmounts(line)[0]?.value ?? null;
+}
+
+function isPageMarker(line: string): boolean {
+  return /^\d{1,3}\/\d{1,3}$/.test(line);
+}
+
+function isStatementNoise(line: string): boolean {
   const lower = fold(line);
-  if (!/(saldo anterior|saldo inicial|saldo al inicio)/.test(lower)) return null;
-  const amounts = findAmounts(line);
-  if (amounts.length === 0) return null;
-  return kind === "tarjeta" ? amounts[0].value : (amounts.at(-1)?.value ?? null);
+  return (
+    isPageMarker(line) ||
+    looksLikeHeader(line) ||
+    lower === "detalle de movimientos" ||
+    lower.startsWith("fecha descripcion") ||
+    lower.startsWith("operacion valor")
+  );
 }
 
 function closingFromLines(lines: string[]): number | null {
@@ -265,7 +280,7 @@ function descriptionFrom(line: string, dateMatch: string, amounts: { raw: string
   for (const amount of amounts) {
     text = text.replace(amount.raw, " ");
   }
-  return text.replace(/\s+/g, " ").trim() || "Movimiento";
+  return text.replace(/\$/g, " ").replace(/\s+/g, " ").trim() || "Movimiento";
 }
 
 function cardCurrencies(
@@ -388,44 +403,69 @@ export function parseStatement(
   const lines = splitLines(text);
   let openingBalance: number | null = null;
   const movements: Omit<Movement, "balanceOk" | "balanceDiff">[] = [];
+  let pending: { date: string; raw: string; text: string } | null = null;
+
+  const emitPending = () => {
+    if (!pending) return;
+    const amounts = findAmounts(pending.text);
+    if (amounts.length === 0) {
+      pending = null;
+      return;
+    }
+
+    if (kind === "tarjeta") {
+      const currencies = cardCurrencies(pending.text, amounts);
+      if (currencies.pesos !== null || currencies.dollars !== null) {
+        movements.push(
+          toCardMovement(
+            pending.date,
+            descriptionFrom(pending.text, pending.raw, amounts),
+            currencies.pesos,
+            currencies.dollars,
+          ),
+        );
+      }
+      pending = null;
+      return;
+    }
+
+    const movement = toMovement(
+      pending.date,
+      descriptionFrom(pending.text, pending.raw, amounts),
+      amounts,
+    );
+    if (movement) movements.push(movement);
+    pending = null;
+  };
 
   for (const line of lines) {
     if (openingBalance === null) {
-      const opening = openingFromLine(line, kind);
+      const opening = openingFromLine(line);
       if (opening !== null) {
         openingBalance = opening;
         continue;
       }
     }
 
-    if (looksLikeHeader(line)) continue;
+    if (isStatementNoise(line)) continue;
 
     const dateMatch = parseDateAtStart(line);
-    if (!dateMatch) continue;
-
-    const amounts = findAmounts(line);
-    if (amounts.length === 0) continue;
-
-    if (kind === "tarjeta") {
-      const currencies = cardCurrencies(line, amounts);
-      if (currencies.pesos === null && currencies.dollars === null) continue;
-      movements.push(
-        toCardMovement(
-          dateMatch.date,
-          descriptionFrom(line, dateMatch.raw, amounts),
-          currencies.pesos,
-          currencies.dollars,
-        ),
-      );
+    if (dateMatch) {
+      emitPending();
+      pending = { date: dateMatch.date, raw: dateMatch.raw, text: line };
+      if (findAmounts(line).length > 0) emitPending();
       continue;
     }
 
-    const movement = toMovement(dateMatch.date, descriptionFrom(line, dateMatch.raw, amounts), amounts);
-    if (movement) movements.push(movement);
+    if (!pending) continue;
+    pending.text = `${pending.text} ${line}`;
+    if (findAmounts(pending.text).length > 0) emitPending();
   }
 
+  emitPending();
+
   if (openingBalance === null) {
-    const loose = text.match(/saldo anterior[:\s]+(-?\d{1,3}(?:\.\d{3})*,\d{2})/i);
+    const loose = text.match(/saldo (?:anterior|inicial|al inicio)[:\s$]+(-?\d{1,3}(?:\.\d{3})*,\d{2})/i);
     if (loose) openingBalance = parseAmount(loose[1]);
   }
 

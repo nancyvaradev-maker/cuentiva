@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --import ./scripts/register-ts-alias.mjs --test src/lib/controls.test.ts src/lib/imputations.test.ts src/lib/guest-limit.test.ts src/lib/arca/arca.test.ts"
+    "test": "node --experimental-strip-types --import ./scripts/register-ts-alias.mjs --test src/lib/controls.test.ts src/lib/imputations.test.ts src/lib/guest-limit.test.ts src/lib/parsers.test.ts src/lib/arca/arca.test.ts"
   },
   "dependencies": {
     "exceljs": "^4.4.0",

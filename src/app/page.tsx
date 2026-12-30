@@ -34,7 +34,7 @@ export default function HomePage() {
               </a>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/70">
-              <li>Sin registrarte</li>
+              <li>Probá sin registrarte hasta 4 conversiones gratis</li>
               <li>Cuentas y tarjetas</li>
               <li>Control de saldos</li>
             </ul>
