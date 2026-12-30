@@ -42,3 +42,31 @@ body {
 .font-mono {
   font-variant-numeric: tabular-nums;
 }
+
+@keyframes popup-backdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popup-card {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-popup-backdrop {
+  animation: popup-backdrop 160ms ease-out;
+}
+
+.animate-popup-card {
+  animation: popup-card 180ms ease-out;
+}

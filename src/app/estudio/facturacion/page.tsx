@@ -26,11 +26,11 @@ export default async function FacturacionPage() {
       <HeadingWithHelp
         className="mt-3"
         title="Facturación electrónica"
-        help="Opera en homologación de ARCA. El certificado lo carga el estudio para cada cliente emisor."
+        help="El estudio no programa nada. Elige el cliente, carga el certificado de ARCA y emite. Hoy las pruebas salen en homologación."
       />
       <p className="mt-4 max-w-2xl text-ink/75">
         {open
-          ? "Disponible en pruebas. La facturación opera en homologación de ARCA y todavía no emite comprobantes reales. Prueba: no es un comprobante fiscal de producción."
+          ? "Para probar, el titular del CUIT genera el CSR en Cuentiva, crea el certificado de homologación en ARCA y autoriza wsfe. La factura de prueba no es un comprobante fiscal de producción."
           : "La facturación queda armada, pero todavía no se puede usar. Se habilita cuando esté el certificado de ARCA."}
       </p>
       <div className="mt-10">
