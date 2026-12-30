@@ -40,14 +40,14 @@ export function BillingPopup({
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="facturacion-popup-titulo"
+        aria-labelledby="cuentiva-popup-titulo"
         className="w-full max-w-md rounded-3xl border border-line bg-white p-6 shadow-lg animate-popup-card"
         onClick={(event) => event.stopPropagation()}
       >
         <p className={`font-mono text-[11px] uppercase tracking-[0.18em] ${tone}`}>
           {popup.kind === "ok" ? "Listo" : popup.kind === "error" ? "No se pudo" : "Confirmá"}
         </p>
-        <h2 id="facturacion-popup-titulo" className="mt-3 text-2xl font-semibold tracking-tight">
+        <h2 id="cuentiva-popup-titulo" className="mt-3 text-2xl font-semibold tracking-tight">
           {popup.title}
         </h2>
         <p className="mt-3 text-ink/75">{popup.message}</p>

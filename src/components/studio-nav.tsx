@@ -53,8 +53,10 @@ function NavLink({
   return (
     <Link
       href={href}
-      className={`rounded-full px-3 py-1.5 text-sm ${
-        current ? "bg-violet-deep text-white" : "border border-line text-ink/75 hover:border-violet"
+      className={`cursor-pointer rounded-full px-3 py-1.5 text-sm transition duration-150 ${
+        current
+          ? "bg-violet-deep text-white hover:bg-ink hover:shadow-md active:scale-[0.98]"
+          : "border border-line text-ink/75 hover:border-violet hover:bg-paper active:scale-[0.98]"
       }`}
     >
       {label}

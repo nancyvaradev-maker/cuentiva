@@ -78,7 +78,7 @@ export function HelpTip({ text }: { text: string }) {
     >
       <button
         type="button"
-        className="grid h-5 w-5 place-items-center rounded-full border border-line bg-white text-[11px] font-semibold text-ink/55 hover:border-violet hover:text-violet-deep focus-visible:border-violet focus-visible:text-violet-deep focus-visible:outline-none"
+        className="grid h-5 w-5 cursor-pointer place-items-center rounded-full border border-line bg-white text-[11px] font-semibold text-ink/55 transition duration-150 hover:border-violet hover:text-violet-deep hover:shadow-sm active:scale-[0.98] focus-visible:border-violet focus-visible:text-violet-deep focus-visible:outline-none"
         aria-label="Ayuda"
         aria-expanded={open}
         aria-describedby={id}
